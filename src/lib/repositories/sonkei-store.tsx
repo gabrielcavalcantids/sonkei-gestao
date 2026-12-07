@@ -819,7 +819,7 @@ export function SonkeiProvider({ children }: { children: React.ReactNode }) {
         resetarDadosDemo,
       }}
     >
-      {children}
+      {carregado ? children : null}
     </SonkeiContext.Provider>
   );
 }
