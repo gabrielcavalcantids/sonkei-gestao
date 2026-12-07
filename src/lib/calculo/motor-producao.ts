@@ -65,7 +65,7 @@ export const CONFIGURACAO_INICIAL: ConfiguracaoProducao = {
   custoGrauzeiraPorFaixa: 0.7,
   precoVendaSugeridoPadrao: 45.0,
   precoVendaSugeridoEspecial: 65.0,
-  usandoValoresExemplo: true,
+  usandoValoresExemplo: false,
 };
 
 export interface RegraMaterialCor {

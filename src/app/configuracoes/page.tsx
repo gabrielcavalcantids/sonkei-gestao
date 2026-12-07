@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Save, RotateCcw, AlertTriangle, CheckCircle2 } from "lucide-react";
+import { Save, CheckCircle2 } from "lucide-react";
 import { useSonkei } from "@/lib/repositories/sonkei-store";
 import { TABELA_MEDIDAS } from "@/lib/calculo/motor-producao";
 import type { ConfiguracaoProducao } from "@/lib/types/dominio";
@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { formatarNumero } from "@/lib/utils";
 
 export default function ConfiguracoesPage() {
-  const { estado, atualizarConfiguracoes, resetarDadosDemo } = useSonkei();
+  const { estado, atualizarConfiguracoes } = useSonkei();
   const [form, setForm] = useState<ConfiguracaoProducao>(estado.configuracoes);
   const [salvo, setSalvo] = useState(false);
 
@@ -36,44 +36,12 @@ export default function ConfiguracoesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-[#17212B]">Ficha Técnica</h1>
-          <p className="text-sm text-[#5B6B7C]">
-            Regras de corte, tabela de medidas, custos de insumos e preços da confecção.
-          </p>
-        </div>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={() => {
-            if (confirm("Restaurar todos os dados iniciais de demonstração?")) {
-              resetarDadosDemo();
-            }
-          }}
-        >
-          <RotateCcw className="h-4 w-4" />
-          Restaurar Demo
-        </Button>
+      <div>
+        <h1 className="text-2xl font-bold text-[#17212B]">Ficha Técnica</h1>
+        <p className="text-sm text-[#5B6B7C]">
+          Regras de corte, tabela de medidas, custos de insumos e preços da confecção.
+        </p>
       </div>
-
-      {estado.configuracoes.usandoValoresExemplo && (
-        <div className="flex items-start gap-3 rounded-xl border border-[#D99B35]/50 bg-[#D99B35]/10 p-4 text-sm text-[#7A510D]">
-          <AlertTriangle className="h-5 w-5 shrink-0 text-[#D99B35] mt-0.5" />
-          <div>
-            <p className="font-semibold">
-              Parâmetros comerciais com valores de exemplo
-            </p>
-            <p className="text-xs mt-0.5">
-              Os itens pendentes no PRD (largura da tira de EVA, mão de obra, linha,
-              etiqueta, embalagem, grauzeira e tabela de venda) estão preenchidos apenas
-              para demonstração. Revise e clique em <strong>Salvar Configurações</strong>{" "}
-              para confirmar seus valores reais.
-            </p>
-          </div>
-        </div>
-      )}
 
       <form onSubmit={handleSalvar} className="space-y-6">
         <Card>
@@ -112,12 +80,7 @@ export default function ConfiguracoesPage() {
               />
             </div>
             <div>
-              <Label className="flex items-center gap-2">
-                Largura da tira de E.V.A. (cm)
-                {estado.configuracoes.usandoValoresExemplo && (
-                  <Badge variant="warning">Exemplo</Badge>
-                )}
-              </Label>
+              <Label>Largura da tira de E.V.A. (cm)</Label>
               <Input
                 type="number"
                 step="0.1"
@@ -150,17 +113,10 @@ export default function ConfiguracoesPage() {
 
         <Card>
           <CardHeader>
-            <div className="flex items-center justify-between gap-2">
-              <div>
-                <CardTitle>Custos Unitários e Preços de Venda (Editáveis)</CardTitle>
-                <CardDescription>
-                  Usados automaticamente no Simulador de Produção e nos Orçamentos.
-                </CardDescription>
-              </div>
-              {estado.configuracoes.usandoValoresExemplo && (
-                <Badge variant="warning">Valores de Exemplo</Badge>
-              )}
-            </div>
+            <CardTitle>Custos Unitários e Preços de Venda (Editáveis)</CardTitle>
+            <CardDescription>
+              Usados automaticamente no Simulador de Produção e nos Orçamentos.
+            </CardDescription>
           </CardHeader>
           <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
