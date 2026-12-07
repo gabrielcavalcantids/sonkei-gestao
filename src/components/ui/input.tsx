@@ -49,6 +49,36 @@ export const Textarea = React.forwardRef<
 ));
 Textarea.displayName = "Textarea";
 
+interface CurrencyInputProps
+  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "value" | "onChange" | "type"> {
+  value: number;
+  onValueChange: (valor: number) => void;
+}
+
+export function CurrencyInput({ value, onValueChange, className, ...props }: CurrencyInputProps) {
+  const exibido = new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  }).format(Number.isFinite(value) ? value : 0);
+
+  return (
+    <input
+      {...props}
+      type="text"
+      inputMode="numeric"
+      value={exibido}
+      onChange={(e) => {
+        const digitos = e.target.value.replace(/\D/g, "");
+        onValueChange(digitos ? Number(digitos) / 100 : 0);
+      }}
+      className={cn(
+        "flex h-11 w-full rounded-lg border border-[#DCE3EA] bg-white px-3 py-2 text-sm text-[#17212B] tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8923A] disabled:cursor-not-allowed disabled:opacity-50",
+        className
+      )}
+    />
+  );
+}
+
 export function Label({
   className,
   ...props

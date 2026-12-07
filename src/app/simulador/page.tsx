@@ -27,7 +27,7 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Input, Label, Select } from "@/components/ui/input";
+import { CurrencyInput, Input, Label, Select } from "@/components/ui/input";
 import { formatarMoeda, formatarNumero } from "@/lib/utils";
 
 export default function SimuladorPage() {
@@ -200,12 +200,7 @@ export default function SimuladorPage() {
 
             <div>
               <Label>Preço de Venda Unitário (R$)</Label>
-              <Input
-                type="number"
-                step="0.50"
-                value={precoVenda}
-                onChange={(e) => setPrecoVenda(Number(e.target.value) || 0)}
-              />
+              <CurrencyInput value={precoVenda} onValueChange={setPrecoVenda} />
             </div>
 
             <label className="flex items-center gap-2.5 text-sm text-[#17212B] cursor-pointer pt-1">

@@ -30,7 +30,7 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Input, Label, Select, Textarea } from "@/components/ui/input";
+import { CurrencyInput, Input, Label, Select, Textarea } from "@/components/ui/input";
 import { ConfirmModal, Modal } from "@/components/ui/modal";
 import { formatarData, formatarMoeda, gerarId } from "@/lib/utils";
 
@@ -362,12 +362,7 @@ export default function OrcamentosPage() {
               </div>
               <div>
                 <Label>Preço Unitário (R$)</Label>
-                <Input
-                  type="number"
-                  step="0.50"
-                  value={precoItem}
-                  onChange={(e) => setPrecoItem(Number(e.target.value) || 0)}
-                />
+                <CurrencyInput value={precoItem} onValueChange={setPrecoItem} />
               </div>
             </div>
 
@@ -462,12 +457,7 @@ export default function OrcamentosPage() {
               <div className="flex items-center justify-between pt-2">
                 <div className="w-40">
                   <Label>Desconto (R$)</Label>
-                  <Input
-                    type="number"
-                    step="1"
-                    value={desconto}
-                    onChange={(e) => setDesconto(Number(e.target.value) || 0)}
-                  />
+                  <CurrencyInput value={desconto} onValueChange={setDesconto} />
                 </div>
                 <div className="text-right">
                   <p className="text-xs text-[#5B6B7C]">Total Líquido</p>

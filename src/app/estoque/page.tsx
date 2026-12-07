@@ -27,7 +27,7 @@ import { CORES_FAIXA } from "@/lib/calculo/motor-producao";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Input, Label, Select } from "@/components/ui/input";
+import { CurrencyInput, Input, Label, Select } from "@/components/ui/input";
 import { ConfirmModal, Modal } from "@/components/ui/modal";
 import { formatarData, formatarMoeda, formatarNumero } from "@/lib/utils";
 
@@ -719,11 +719,9 @@ export default function EstoquePage() {
             </div>
             <div>
               <Label>Custo médio (R$)</Label>
-              <Input
-                type="number"
-                step="0.01"
-                value={custoMedio}
-                onChange={(e) => setCustoMedio(e.target.value)}
+              <CurrencyInput
+                value={Number(custoMedio) || 0}
+                onValueChange={(v) => setCustoMedio(String(v))}
               />
             </div>
             <div>
@@ -803,12 +801,10 @@ export default function EstoquePage() {
             </div>
             <div>
               <Label>Custo unitário da compra (R$)</Label>
-              <Input
-                type="number"
-                step="0.01"
+              <CurrencyInput
                 required
-                value={custoMov}
-                onChange={(e) => setCustoMov(e.target.value)}
+                value={Number(custoMov) || 0}
+                onValueChange={(v) => setCustoMov(String(v))}
               />
             </div>
           </div>

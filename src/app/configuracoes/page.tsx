@@ -7,7 +7,7 @@ import { TABELA_MEDIDAS } from "@/lib/calculo/motor-producao";
 import type { ConfiguracaoProducao } from "@/lib/types/dominio";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input, Label } from "@/components/ui/input";
+import { CurrencyInput, Input, Label } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { formatarNumero } from "@/lib/utils";
 
@@ -121,66 +121,31 @@ export default function ConfiguracoesPage() {
           <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
               <Label>Mão de obra por faixa (R$)</Label>
-              <Input
-                type="number"
-                step="0.10"
-                value={form.custoMaoDeObraPorFaixa}
-                onChange={(e) => alterar("custoMaoDeObraPorFaixa", e.target.value)}
-              />
+              <CurrencyInput value={form.custoMaoDeObraPorFaixa} onValueChange={(v) => setForm((prev) => ({ ...prev, custoMaoDeObraPorFaixa: v }))} />
             </div>
             <div>
               <Label>Linha de costura por faixa (R$)</Label>
-              <Input
-                type="number"
-                step="0.05"
-                value={form.custoLinhaPorFaixa}
-                onChange={(e) => alterar("custoLinhaPorFaixa", e.target.value)}
-              />
+              <CurrencyInput value={form.custoLinhaPorFaixa} onValueChange={(v) => setForm((prev) => ({ ...prev, custoLinhaPorFaixa: v }))} />
             </div>
             <div>
               <Label>Etiqueta por faixa (R$)</Label>
-              <Input
-                type="number"
-                step="0.05"
-                value={form.custoEtiquetaPorFaixa}
-                onChange={(e) => alterar("custoEtiquetaPorFaixa", e.target.value)}
-              />
+              <CurrencyInput value={form.custoEtiquetaPorFaixa} onValueChange={(v) => setForm((prev) => ({ ...prev, custoEtiquetaPorFaixa: v }))} />
             </div>
             <div>
               <Label>Embalagem por faixa (R$)</Label>
-              <Input
-                type="number"
-                step="0.05"
-                value={form.custoEmbalagemPorFaixa}
-                onChange={(e) => alterar("custoEmbalagemPorFaixa", e.target.value)}
-              />
+              <CurrencyInput value={form.custoEmbalagemPorFaixa} onValueChange={(v) => setForm((prev) => ({ ...prev, custoEmbalagemPorFaixa: v }))} />
             </div>
             <div>
               <Label>Grauzeira por faixa (R$)</Label>
-              <Input
-                type="number"
-                step="0.05"
-                value={form.custoGrauzeiraPorFaixa}
-                onChange={(e) => alterar("custoGrauzeiraPorFaixa", e.target.value)}
-              />
+              <CurrencyInput value={form.custoGrauzeiraPorFaixa} onValueChange={(v) => setForm((prev) => ({ ...prev, custoGrauzeiraPorFaixa: v }))} />
             </div>
             <div>
               <Label>Preço sugerido — Cores Padrão (R$)</Label>
-              <Input
-                type="number"
-                step="1"
-                value={form.precoVendaSugeridoPadrao}
-                onChange={(e) => alterar("precoVendaSugeridoPadrao", e.target.value)}
-              />
+              <CurrencyInput value={form.precoVendaSugeridoPadrao} onValueChange={(v) => setForm((prev) => ({ ...prev, precoVendaSugeridoPadrao: v }))} />
             </div>
             <div>
               <Label>Preço sugerido — Marrom/Preta (R$)</Label>
-              <Input
-                type="number"
-                step="1"
-                value={form.precoVendaSugeridoEspecial}
-                onChange={(e) => alterar("precoVendaSugeridoEspecial", e.target.value)}
-              />
+              <CurrencyInput value={form.precoVendaSugeridoEspecial} onValueChange={(v) => setForm((prev) => ({ ...prev, precoVendaSugeridoEspecial: v }))} />
             </div>
           </CardContent>
         </Card>
