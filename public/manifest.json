@@ -1,0 +1,19 @@
+{
+  "name": "SONKEI Gestão — ERP de Confecção de Faixas",
+  "short_name": "SONKEI Gestão",
+  "description": "Mini ERP para gestão de estoque, ficha técnica, orçamentos e produção (PCP) da confecção de faixas SONKEI Brazilian Jiu-Jitsu.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#17212B",
+  "theme_color": "#17212B",
+  "orientation": "portrait-primary",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/images/logo-sonkei.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
