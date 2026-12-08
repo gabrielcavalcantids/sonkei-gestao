@@ -63,54 +63,47 @@ export default function OrcamentosPage() {
   } | null>(null);
   const [clienteId, setClienteId] = useState(estado.clientes[0]?.id || "");
   const [validadeDias, setValidadeDias] = useState(15);
+  const [prazoProducao, setPrazoProducao] = useState("7 dias úteis");
   const [formaPagamento, setFormaPagamento] = useState("50% Sinal + 50% na entrega");
   const [desconto, setDesconto] = useState(0);
-  const [observacoes, setObservacoes] = useState(
-    "Prazo de produção: 7 dias úteis após aprovação."
-  );
+  const [observacoes, setObservacoes] = useState("");
 
-  // Grade rápida de tamanhos por cor e categoria
+  // Seleção sequencial: Cor -> Categoria -> Tamanho -> Qtd -> Preço
   const [corItem, setCorItem] = useState<CorFaixa>("Branca");
   const [categoriaGrade, setCategoriaGrade] = useState<"Adulto" | "Infantil">("Adulto");
+  const [tamanhoItem, setTamanhoItem] = useState<TamanhoFaixa>("A2");
+  const [qtdItem, setQtdItem] = useState<number>(1);
   const [precoItem, setPrecoItem] = useState(
     estado.configuracoes.precoVendaSugeridoPadrao
   );
-  const [gradeQtds, setGradeQtds] = useState<Partial<Record<TamanhoFaixa, number>>>({});
   const [itens, setItens] = useState<ItemOrcamento[]>([]);
 
-  function adicionarGrade() {
+  function adicionarItem() {
     const regra = obterRegraMaterialPorCor(corItem);
-    const novos: ItemOrcamento[] = [];
+    const qtd = Math.max(1, Math.floor(qtdItem || 1));
+    const sim = simularProducaoLote({
+      cor: corItem,
+      tamanho: tamanhoItem,
+      quantidade: qtd,
+      precoVendaUnitario: precoItem,
+      configuracao: estado.configuracoes,
+      larguraRoloTecidoCm: 150,
+      custoMetroTecido: regra.custoPadraoTecidoMetro,
+      larguraRoloEvaCm: 150,
+      custoMetroEva: 0,
+    });
 
-    for (const m of TABELA_MEDIDAS) {
-      const qtd = Math.floor(gradeQtds[m.tamanho] || 0);
-      if (qtd <= 0) continue;
-
-      const sim = simularProducaoLote({
-        cor: corItem,
-        tamanho: m.tamanho,
-        quantidade: qtd,
-        precoVendaUnitario: precoItem,
-        configuracao: estado.configuracoes,
-        larguraRoloTecidoCm: 150,
-        custoMetroTecido: regra.custoPadraoTecidoMetro,
-        larguraRoloEvaCm: 150,
-        custoMetroEva: 0,
-      });
-
-      novos.push({
+    setItens((prev) => [
+      ...prev,
+      {
         id: gerarId("it"),
         cor: corItem,
-        tamanho: m.tamanho,
+        tamanho: tamanhoItem,
         quantidade: qtd,
         precoUnitario: precoItem,
         custoUnitarioEstimado: sim.custoUnitario,
-      });
-    }
-
-    if (novos.length === 0) return;
-    setItens((prev) => [...prev, ...novos]);
-    setGradeQtds({});
+      },
+    ]);
   }
 
   function handleCriarOrcamento(e: React.FormEvent) {
@@ -123,6 +116,7 @@ export default function OrcamentosPage() {
       clienteTelefone: cliente?.telefone,
       status: "enviado",
       validadeDias,
+      prazoProducao,
       formaPagamento,
       desconto,
       itens,
@@ -298,8 +292,8 @@ export default function OrcamentosPage() {
         larguraMaxima="max-w-2xl"
       >
         <form onSubmit={handleCriarOrcamento} className="space-y-3">
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-            <div className="sm:col-span-2">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div className="col-span-2">
               <Label>Cliente</Label>
               <Select
                 value={clienteId}
@@ -323,17 +317,36 @@ export default function OrcamentosPage() {
               />
             </div>
             <div>
-              <Label>Pagamento</Label>
+              <Label>Prazo de Produção</Label>
+              <Select
+                value={prazoProducao}
+                onChange={(e) => setPrazoProducao(e.target.value)}
+                className="h-9 text-xs"
+              >
+                <option value="Imediato">Imediato</option>
+                <option value="3 dias úteis">3 dias úteis</option>
+                <option value="5 dias úteis">5 dias úteis</option>
+                <option value="7 dias úteis">7 dias úteis</option>
+                <option value="10 dias úteis">10 dias úteis</option>
+                <option value="15 dias úteis">15 dias úteis</option>
+                <option value="20 dias úteis">20 dias úteis</option>
+                <option value="30 dias úteis">30 dias úteis</option>
+                <option value="45 dias úteis">45 dias úteis</option>
+                <option value="60 dias úteis">60 dias úteis</option>
+              </Select>
+            </div>
+            <div className="col-span-2 sm:col-span-4">
+              <Label>Forma de Pagamento</Label>
               <Select
                 value={formaPagamento}
                 onChange={(e) => setFormaPagamento(e.target.value)}
                 className="h-9 text-xs"
               >
-                <option value="50% Sinal + 50% na entrega">50% + 50%</option>
+                <option value="50% Sinal + 50% na entrega">50% Sinal + 50% na entrega</option>
                 <option value="Pix à vista">Pix à vista</option>
-                <option value="Cartão de Crédito">Cartão</option>
+                <option value="Cartão de Crédito">Cartão de Crédito</option>
                 <option value="Dinheiro">Dinheiro</option>
-                <option value="Boleto / Faturado">Boleto</option>
+                <option value="Boleto / Faturado">Boleto / Faturado</option>
                 <option value="A combinar">A combinar</option>
               </Select>
             </div>
@@ -341,9 +354,9 @@ export default function OrcamentosPage() {
 
           <div className="rounded-xl bg-[#F4F6F8] p-3 space-y-2.5 border border-[#DCE3EA]">
             <p className="text-[11px] font-bold uppercase text-[#5B6B7C]">
-              Grade Rápida por Cor
+              Adicionar Item
             </p>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
               <div>
                 <Label>Cor</Label>
                 <Select
@@ -371,17 +384,45 @@ export default function OrcamentosPage() {
                 <Label>Categoria</Label>
                 <Select
                   value={categoriaGrade}
-                  onChange={(e) =>
-                    setCategoriaGrade(e.target.value as "Adulto" | "Infantil")
-                  }
+                  onChange={(e) => {
+                    const novaCat = e.target.value as "Adulto" | "Infantil";
+                    setCategoriaGrade(novaCat);
+                    setTamanhoItem(novaCat === "Adulto" ? "A2" : "M2");
+                  }}
                   className="h-9 text-xs"
                 >
-                  <option value="Adulto">Adulto (A0–A5)</option>
-                  <option value="Infantil">Infantil (M0–M4)</option>
+                  <option value="Adulto">Adulto</option>
+                  <option value="Infantil">Infantil</option>
                 </Select>
               </div>
               <div>
-                <Label>Preço Unitário</Label>
+                <Label>Tamanho</Label>
+                <Select
+                  value={tamanhoItem}
+                  onChange={(e) => setTamanhoItem(e.target.value as TamanhoFaixa)}
+                  className="h-9 text-xs"
+                >
+                  {TABELA_MEDIDAS.filter((m) => m.categoria === categoriaGrade).map(
+                    (m) => (
+                      <option key={m.tamanho} value={m.tamanho}>
+                        {m.tamanho}
+                      </option>
+                    )
+                  )}
+                </Select>
+              </div>
+              <div>
+                <Label>Qtd.</Label>
+                <Input
+                  type="number"
+                  min={1}
+                  value={qtdItem}
+                  onChange={(e) => setQtdItem(Number(e.target.value) || 1)}
+                  className="h-9 text-xs text-center"
+                />
+              </div>
+              <div className="col-span-2 sm:col-span-1">
+                <Label>Preço Unit.</Label>
                 <CurrencyInput
                   value={precoItem}
                   onValueChange={setPrecoItem}
@@ -390,39 +431,14 @@ export default function OrcamentosPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
-              {TABELA_MEDIDAS.filter((m) => m.categoria === categoriaGrade).map(
-                (m) => (
-                  <div key={m.tamanho} className="text-center">
-                    <span className="text-[10px] font-bold text-[#17212B] block mb-0.5">
-                      {m.tamanho}
-                    </span>
-                    <Input
-                      type="number"
-                      min={0}
-                      placeholder="0"
-                      value={gradeQtds[m.tamanho] || ""}
-                      onChange={(e) =>
-                        setGradeQtds((prev) => ({
-                          ...prev,
-                          [m.tamanho]: Number(e.target.value) || 0,
-                        }))
-                      }
-                      className="h-8 text-xs text-center px-1"
-                    />
-                  </div>
-                )
-              )}
-            </div>
-
             <Button
               type="button"
               variant="secondary"
               size="sm"
-              onClick={adicionarGrade}
+              onClick={adicionarItem}
             >
               <Plus className="h-3.5 w-3.5" />
-              Adicionar Grade
+              Incluir Item
             </Button>
           </div>
 
