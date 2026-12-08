@@ -170,7 +170,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <img
                 src="/images/logo-sonkei.png"
                 alt="SONKEI"
-                className="h-11 w-auto object-contain"
+                className="h-11 w-auto object-contain block dark:hidden"
+              />
+              <img
+                src="/images/logo-sonkei-dark.png"
+                alt="SONKEI"
+                className="h-11 w-auto object-contain hidden dark:block"
               />
               <button
                 type="button"

@@ -330,26 +330,28 @@ export default function EstoquePage() {
             Rolos de tecido, EVA, retalhos aproveitáveis e movimentações.
           </p>
         </div>
-        <div className="flex items-center gap-2 flex-wrap">
-          <Button variant="outline" onClick={exportarEstoqueCsv}>
+        <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 shrink-0">
+          <Button variant="outline" size="sm" onClick={exportarEstoqueCsv} className="w-full sm:w-auto">
             <Download className="h-4 w-4" />
             Exportar CSV
           </Button>
-          <Button variant="outline" onClick={abrirModalPedidoReposicao}>
+          <Button variant="outline" size="sm" onClick={abrirModalPedidoReposicao} className="w-full sm:w-auto">
             <ShoppingCart className="h-4 w-4 text-[#A88332]" />
-            Gerar Pedido de Reposição ({listaCompras.length})
+            Reposição ({listaCompras.length})
           </Button>
           <Button
             variant="outline"
+            size="sm"
             onClick={() => setModalRetalhoAberto(true)}
-            className="flex-1 sm:flex-none"
+            className="w-full sm:w-auto"
           >
             <Scissors className="h-4 w-4 text-[#A88332]" />
             Novo retalho
           </Button>
           <Button
+            size="sm"
             onClick={abrirModalNovaMp}
-            className="flex-1 sm:flex-none"
+            className="w-full sm:w-auto"
           >
             <Plus className="h-4 w-4" />
             Adicionar material
