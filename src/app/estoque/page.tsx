@@ -79,11 +79,6 @@ export default function EstoquePage() {
   const [obsMov, setObsMov] = useState("");
   const [tipoSaida, setTipoSaida] = useState<"saida" | "perda">("saida");
 
-  // Form Retalho
-  const [retCor, setRetCor] = useState("Azul");
-  const [retLargura, setRetLargura] = useState("24");
-  const [retComprimento, setRetComprimento] = useState("3.0");
-
   function abrirModalNovaMp() {
     setMpEditando(null);
     setNome("");
@@ -164,22 +159,6 @@ export default function EstoquePage() {
     );
     setModalSaidaMp(null);
     setObsMov("");
-  }
-
-  function handleSalvarRetalho(e: React.FormEvent) {
-    e.preventDefault();
-    const mpCor = estado.materiasPrimas.find(
-      (m) => m.tipo === "tecido" && m.cor?.toLowerCase() === retCor.toLowerCase()
-    );
-    adicionarRetalho({
-      materiaPrimaId: mpCor?.id || "mp_retalho",
-      materiaPrimaNome: mpCor?.nome || `Tecido ${retCor}`,
-      cor: retCor,
-      larguraCm: Number(retLargura) || 12,
-      comprimentoM: Number(retComprimento) || 2.5,
-      status: "disponivel",
-    });
-    setModalRetalhoAberto(false);
   }
 
   const materiaisFiltrados = estado.materiasPrimas.filter((m) => {

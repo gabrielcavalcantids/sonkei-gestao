@@ -36,8 +36,8 @@ const LINKS_MAIS = [
   },
   {
     href: "/estoque",
-    titulo: "Estoque e Retalhos",
-    subtitulo: "Rolos de tecido, EVA, insumos e movimentações",
+    titulo: "Estoque e Movimentações",
+    subtitulo: "Rolos de tecido, EVA, insumos e histórico",
     icone: Package,
   },
   {
