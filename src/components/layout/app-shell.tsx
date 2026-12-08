@@ -224,7 +224,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Conteúdo Principal */}
       <main className="flex-1 md:pl-60 pb-24 md:pb-10">
-        <div className="max-w-6xl mx-auto px-4 py-5 md:px-8 md:py-8">
+        <div
+          key={pathname}
+          className="max-w-6xl mx-auto px-4 py-5 md:px-8 md:py-8 animate-page-in"
+        >
           {children}
         </div>
       </main>
@@ -243,7 +246,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               key={item.href}
               href={item.href}
               className={cn(
-                "flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] transition-colors",
+                "flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] transition-all duration-200 active:scale-95",
                 ativo ? "text-[#111315] font-semibold" : "text-[#A1A1AA]"
               )}
             >

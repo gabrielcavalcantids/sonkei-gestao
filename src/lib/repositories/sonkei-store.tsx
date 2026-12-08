@@ -819,7 +819,22 @@ export function SonkeiProvider({ children }: { children: React.ReactNode }) {
         resetarDadosDemo,
       }}
     >
-      {carregado ? children : null}
+      {carregado ? (
+        children
+      ) : (
+        <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#0E1114] p-6 md:pl-68 space-y-5 animate-pulse">
+          <div className="h-7 w-48 rounded-xl bg-[#E5E7EB] dark:bg-[#1F242D]" />
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {[1, 2, 3, 4].map((i) => (
+              <div
+                key={i}
+                className="h-24 rounded-2xl bg-white dark:bg-[#161A1F] border border-[#E5E7EB] dark:border-[#262B34]"
+              />
+            ))}
+          </div>
+          <div className="h-64 rounded-2xl bg-white dark:bg-[#161A1F] border border-[#E5E7EB] dark:border-[#262B34]" />
+        </div>
+      )}
     </SonkeiContext.Provider>
   );
 }

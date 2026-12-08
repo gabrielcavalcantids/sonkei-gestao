@@ -298,7 +298,48 @@ export default function ConfiguracoesPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="overflow-x-auto">
+          {/* Mobile: Cards confortáveis */}
+          <div className="sm:hidden space-y-2.5">
+            {TABELA_MEDIDAS.map((m) => (
+              <div
+                key={m.tamanho}
+                className="rounded-xl border border-[#E5E7EB] bg-[#FAFAFA] p-3 space-y-2"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-medium text-[#71717A]">
+                    {m.categoria}
+                  </span>
+                  <Badge variant="secondary">{m.tamanho}</Badge>
+                </div>
+                <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                  <div className="rounded-lg bg-white border border-[#E5E7EB] p-2">
+                    <span className="block text-[10px] text-[#71717A]">Final</span>
+                    <strong className="tabular-nums">
+                      {formatarNumero(m.medidaFinalM)} m
+                    </strong>
+                  </div>
+                  <div className="rounded-lg bg-white border border-[#E5E7EB] p-2">
+                    <span className="block text-[10px] text-[#71717A]">Tecido</span>
+                    <strong className="tabular-nums">
+                      {formatarNumero(
+                        m.medidaFinalM + form.margemCorteTecidoCm / 100
+                      )}{" "}
+                      m
+                    </strong>
+                  </div>
+                  <div className="rounded-lg bg-white border border-[#E5E7EB] p-2">
+                    <span className="block text-[10px] text-[#71717A]">EVA</span>
+                    <strong className="tabular-nums">
+                      {formatarNumero(m.medidaFinalM + form.margemCorteEvaCm / 100)} m
+                    </strong>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop: Tabela completa */}
+          <div className="hidden sm:block overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-[#DCE3EA] text-left text-xs uppercase text-[#5B6B7C]">
