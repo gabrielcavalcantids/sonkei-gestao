@@ -517,50 +517,6 @@ export default function EstoquePage() {
         </div>
       )}
 
-      {aba === "retalhos" && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {estado.retalhos.map((ret) => (
-            <Card key={ret.id}>
-              <CardContent className="p-5 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-[#17212B]">
-                    {ret.materiaPrimaNome}
-                  </span>
-                  <Badge
-                    variant={
-                      ret.status === "disponivel"
-                        ? "success"
-                        : ret.status === "reservado"
-                        ? "warning"
-                        : "outline"
-                    }
-                  >
-                    {ret.status}
-                  </Badge>
-                </div>
-                <p className="text-sm text-[#5B6B7C]">
-                  Dimensão: <strong>{ret.larguraCm} cm</strong> largura ×{" "}
-                  <strong>{formatarNumero(ret.comprimentoM)} m</strong> comprimento
-                </p>
-                {ret.origemOp && (
-                  <p className="text-xs text-[#5B6B7C]">Origem: {ret.origemOp}</p>
-                )}
-                {ret.status === "disponivel" && (
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    className="w-full"
-                    onClick={() => atualizarStatusRetalho(ret.id, "consumido")}
-                  >
-                    Marcar como Consumido
-                  </Button>
-                )}
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      )}
-
       {aba === "movimentacoes" && (
         <Card>
           <CardContent className="p-0 overflow-x-auto">
@@ -879,57 +835,6 @@ export default function EstoquePage() {
             <Button type="submit" variant="destructive">
               Confirmar
             </Button>
-          </div>
-        </form>
-      </Modal>
-
-      {/* Modal Retalho */}
-      <Modal
-        aberto={modalRetalhoAberto}
-        aoFechar={() => setModalRetalhoAberto(false)}
-        titulo="Cadastrar Retalho Aproveitável"
-      >
-        <form onSubmit={handleSalvarRetalho} className="space-y-4">
-          <div>
-            <Label>Cor do Tecido</Label>
-            <Select value={retCor} onChange={(e) => setRetCor(e.target.value)}>
-              {CORES_FAIXA.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </Select>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <Label>Largura (cm)</Label>
-              <Input
-                type="number"
-                required
-                value={retLargura}
-                onChange={(e) => setRetLargura(e.target.value)}
-              />
-            </div>
-            <div>
-              <Label>Comprimento (m)</Label>
-              <Input
-                type="number"
-                step="0.05"
-                required
-                value={retComprimento}
-                onChange={(e) => setRetComprimento(e.target.value)}
-              />
-            </div>
-          </div>
-          <div className="flex justify-end gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setModalRetalhoAberto(false)}
-            >
-              Cancelar
-            </Button>
-            <Button type="submit">Salvar Retalho</Button>
           </div>
         </form>
       </Modal>
