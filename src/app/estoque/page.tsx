@@ -31,7 +31,7 @@ import { CurrencyInput, Input, Label, Select } from "@/components/ui/input";
 import { ConfirmModal, Modal } from "@/components/ui/modal";
 import { formatarData, formatarMoeda, formatarNumero } from "@/lib/utils";
 
-type AbaEstoque = "materiais" | "retalhos" | "movimentacoes";
+type AbaEstoque = "materiais" | "movimentacoes";
 
 export default function EstoquePage() {
   const {
@@ -53,7 +53,6 @@ export default function EstoquePage() {
   const [mpEditando, setMpEditando] = useState<MateriaPrima | null>(null);
   const [modalEntradaMp, setModalEntradaMp] = useState<MateriaPrima | null>(null);
   const [modalSaidaMp, setModalSaidaMp] = useState<MateriaPrima | null>(null);
-  const [modalRetalhoAberto, setModalRetalhoAberto] = useState(false);
   const [modalComprasAberto, setModalComprasAberto] = useState(false);
   const [confirmExcluirMp, setConfirmExcluirMp] = useState<MateriaPrima | null>(null);
   const [fornecedorPedido, setFornecedorPedido] = useState<string>("");
@@ -340,15 +339,6 @@ export default function EstoquePage() {
             Reposição ({listaCompras.length})
           </Button>
           <Button
-            variant="outline"
-            size="sm"
-            onClick={() => setModalRetalhoAberto(true)}
-            className="w-full sm:w-auto"
-          >
-            <Scissors className="h-4 w-4 text-[#A88332]" />
-            Novo retalho
-          </Button>
-          <Button
             size="sm"
             onClick={abrirModalNovaMp}
             className="w-full sm:w-auto"
@@ -397,14 +387,6 @@ export default function EstoquePage() {
           >
             <Package className="h-3.5 w-3.5" />
             Materiais ({estado.materiasPrimas.length})
-          </Button>
-          <Button
-            variant={aba === "retalhos" ? "default" : "outline"}
-            size="sm"
-            onClick={() => setAba("retalhos")}
-          >
-            <Scissors className="h-3.5 w-3.5" />
-            Retalhos ({estado.retalhos.filter((r) => r.status === "disponivel").length})
           </Button>
           <Button
             variant={aba === "movimentacoes" ? "default" : "outline"}

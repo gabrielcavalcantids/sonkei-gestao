@@ -35,7 +35,6 @@ export default function SimuladorPage() {
   const [cor, setCor] = useState<CorFaixa>("Azul");
   const [tamanho, setTamanho] = useState<TamanhoFaixa>("A2");
   const [quantidade, setQuantidade] = useState<number>(12);
-  const [usarRetalhos, setUsarRetalhos] = useState<boolean>(true);
   const [precoVenda, setPrecoVenda] = useState<number>(
     estado.configuracoes.precoVendaSugeridoPadrao
   );
@@ -52,18 +51,6 @@ export default function SimuladorPage() {
     (m) => m.tipo === "eva" && m.subtipo === regra.subtipoEva
   );
 
-  const retalhosDaCor = useMemo(
-    () =>
-      usarRetalhos
-        ? estado.retalhos.filter(
-            (r) =>
-              r.status === "disponivel" &&
-              r.cor?.toLowerCase() === cor.toLowerCase()
-          )
-        : [],
-    [estado.retalhos, cor, usarRetalhos]
-  );
-
   const resultado = useMemo(
     () =>
       simularProducaoLote({
@@ -76,9 +63,8 @@ export default function SimuladorPage() {
         custoMetroTecido: mpTecido?.custoMedio || regra.custoPadraoTecidoMetro,
         larguraRoloEvaCm: mpEva?.larguraCm || 150,
         custoMetroEva: mpEva?.custoMedio || 0,
-        retalhosTecidoDisponiveis: retalhosDaCor,
       }),
-    [cor, tamanho, quantidade, precoVenda, estado.configuracoes, mpTecido, mpEva, regra, retalhosDaCor]
+    [cor, tamanho, quantidade, precoVenda, estado.configuracoes, mpTecido, mpEva, regra]
   );
 
   const saldoLivreTecido = mpTecido
@@ -202,16 +188,6 @@ export default function SimuladorPage() {
               <Label>Preço de Venda Unitário (R$)</Label>
               <CurrencyInput value={precoVenda} onValueChange={setPrecoVenda} />
             </div>
-
-            <label className="flex items-center gap-2.5 text-sm text-[#17212B] cursor-pointer pt-1">
-              <input
-                type="checkbox"
-                checked={usarRetalhos}
-                onChange={(e) => setUsarRetalhos(e.target.checked)}
-                className="h-4 w-4 accent-[#B8923A]"
-              />
-              <span>Abater retalhos aproveitáveis disponíveis desta cor</span>
-            </label>
 
             <div className="rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] text-[#111315] p-4 space-y-1.5 text-xs">
               <div className="flex items-center justify-between">
