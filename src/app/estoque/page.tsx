@@ -339,7 +339,7 @@ export default function EstoquePage() {
             className="w-full sm:w-auto"
           >
             <ShoppingCart className="h-4 w-4 text-[#A88332]" />
-            Reposição ({listaCompras.length})
+            Solicitar reposição
           </Button>
           <Button
             size="sm"
@@ -347,7 +347,8 @@ export default function EstoquePage() {
             className="w-full sm:w-auto"
           >
             <Plus className="h-4 w-4" />
-            Adicionar material
+            <span className="sm:hidden">Material</span>
+            <span className="hidden sm:inline">Adicionar material</span>
           </Button>
         </div>
       </div>

@@ -294,13 +294,14 @@ export default function OrcamentosPage() {
         titulo="Novo Orçamento"
         larguraMaxima="max-w-2xl"
       >
-        <form onSubmit={handleCriarOrcamento} className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <form onSubmit={handleCriarOrcamento} className="space-y-3">
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
             <div className="sm:col-span-2">
               <Label>Cliente</Label>
               <Select
                 value={clienteId}
                 onChange={(e) => setClienteId(e.target.value)}
+                className="h-9 text-xs"
               >
                 {estado.clientes.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -315,33 +316,36 @@ export default function OrcamentosPage() {
                 type="number"
                 value={validadeDias}
                 onChange={(e) => setValidadeDias(Number(e.target.value) || 15)}
+                className="h-9 text-xs"
               />
             </div>
-            <div className="sm:col-span-3">
-              <Label>Forma de Pagamento</Label>
+            <div>
+              <Label>Pagamento</Label>
               <Select
                 value={formaPagamento}
                 onChange={(e) => setFormaPagamento(e.target.value)}
+                className="h-9 text-xs"
               >
-                <option value="50% Sinal + 50% na entrega">50% Sinal + 50% na entrega</option>
+                <option value="50% Sinal + 50% na entrega">50% + 50%</option>
                 <option value="Pix à vista">Pix à vista</option>
-                <option value="Cartão de Crédito">Cartão de Crédito</option>
+                <option value="Cartão de Crédito">Cartão</option>
                 <option value="Dinheiro">Dinheiro</option>
-                <option value="Boleto / Faturado">Boleto / Faturado</option>
+                <option value="Boleto / Faturado">Boleto</option>
                 <option value="A combinar">A combinar</option>
               </Select>
             </div>
           </div>
 
-          <div className="rounded-xl bg-[#F4F6F8] p-4 space-y-3 border border-[#DCE3EA]">
-            <p className="text-xs font-bold uppercase text-[#5B6B7C]">
-              Grade Rápida por Cor (preencha as quantidades e lance em 1 clique)
+          <div className="rounded-xl bg-[#F4F6F8] p-3 space-y-2.5 border border-[#DCE3EA]">
+            <p className="text-[11px] font-bold uppercase text-[#5B6B7C]">
+              Grade Rápida por Cor
             </p>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2.5">
               <div>
                 <Label>Cor da Faixa</Label>
                 <Select
                   value={corItem}
+                  className="h-9 text-xs"
                   onChange={(e) => {
                     const nova = e.target.value as CorFaixa;
                     setCorItem(nova);
@@ -361,17 +365,21 @@ export default function OrcamentosPage() {
                 </Select>
               </div>
               <div>
-                <Label>Preço Unitário (R$)</Label>
-                <CurrencyInput value={precoItem} onValueChange={setPrecoItem} />
+                <Label>Preço Unitário</Label>
+                <CurrencyInput
+                  value={precoItem}
+                  onValueChange={setPrecoItem}
+                  className="h-9 text-xs"
+                />
               </div>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               <p className="text-[11px] font-semibold text-[#5B6B7C]">Adulto</p>
-              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+              <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
                 {TABELA_MEDIDAS.filter((m) => m.categoria === "Adulto").map((m) => (
                   <div key={m.tamanho} className="text-center">
-                    <span className="text-[11px] font-bold text-[#17212B] block mb-1">
+                    <span className="text-[10px] font-bold text-[#17212B] block mb-0.5">
                       {m.tamanho}
                     </span>
                     <Input
@@ -385,17 +393,17 @@ export default function OrcamentosPage() {
                           [m.tamanho]: Number(e.target.value) || 0,
                         }))
                       }
-                      className="h-9 text-center px-1"
+                      className="h-8 text-xs text-center px-1"
                     />
                   </div>
                 ))}
               </div>
 
-              <p className="text-[11px] font-semibold text-[#5B6B7C] pt-1">Infantil</p>
-              <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
+              <p className="text-[11px] font-semibold text-[#5B6B7C] pt-0.5">Infantil</p>
+              <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
                 {TABELA_MEDIDAS.filter((m) => m.categoria === "Infantil").map((m) => (
                   <div key={m.tamanho} className="text-center">
-                    <span className="text-[11px] font-bold text-[#17212B] block mb-1">
+                    <span className="text-[10px] font-bold text-[#17212B] block mb-0.5">
                       {m.tamanho}
                     </span>
                     <Input
@@ -409,7 +417,7 @@ export default function OrcamentosPage() {
                           [m.tamanho]: Number(e.target.value) || 0,
                         }))
                       }
-                      className="h-9 text-center px-1"
+                      className="h-8 text-xs text-center px-1"
                     />
                   </div>
                 ))}
@@ -422,8 +430,8 @@ export default function OrcamentosPage() {
               size="sm"
               onClick={adicionarGrade}
             >
-              <Plus className="h-4 w-4" />
-              Adicionar Grade ao Orçamento
+              <Plus className="h-3.5 w-3.5" />
+              Adicionar Grade
             </Button>
           </div>
 

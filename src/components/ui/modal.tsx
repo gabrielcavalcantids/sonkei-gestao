@@ -23,7 +23,7 @@ export function Modal({
   if (!aberto) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-4 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 sm:p-4 backdrop-blur-sm">
       <div
         className={`w-full ${larguraMaxima} max-h-[92vh] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-2xl bg-white shadow-xl border border-[#DCE3EA]`}
       >
@@ -69,7 +69,7 @@ export function ConfirmModal({
   if (!aberto) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm">
       <div className="w-full max-w-sm rounded-2xl bg-white shadow-xl border border-[#DCE3EA] p-5 space-y-4">
         <div className="space-y-1">
           <h3 className="text-base font-bold text-[#111315]">{titulo}</h3>
