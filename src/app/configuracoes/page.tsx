@@ -248,7 +248,7 @@ export default function ConfiguracoesPage() {
           <CardContent className="grid grid-cols-2 gap-3 sm:gap-4">
             <div className="rounded-xl bg-white border border-[#E5E7EB] p-4 space-y-3">
               <Label className="mb-1 text-xs font-semibold text-[#111315]">
-                Cores Padrão (Branca, Azul, Roxa, Infantis...)
+                Cores Padrão (Branca, Azul, Roxa...)
               </Label>
               <CurrencyInput
                 value={form.precoVendaSugeridoPadrao}
@@ -260,7 +260,7 @@ export default function ConfiguracoesPage() {
             </div>
             <div className="rounded-xl bg-white border border-[#E5E7EB] p-4 space-y-3">
               <Label className="mb-1 text-xs font-semibold text-[#111315]">
-                Cores Especiais (Marrom e Preta — Brim)
+                Cores Especiais (Marrom e Preta)
               </Label>
               <CurrencyInput
                 value={form.precoVendaSugeridoEspecial}

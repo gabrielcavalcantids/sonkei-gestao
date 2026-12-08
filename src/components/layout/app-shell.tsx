@@ -165,7 +165,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             className="fixed inset-0 bg-black/40 backdrop-blur-xs"
             onClick={() => setDrawerAberto(false)}
           />
-          <div className="relative w-72 max-w-[82vw] bg-white h-full flex flex-col z-10 shadow-2xl">
+          <div className="relative w-72 max-w-[82vw] bg-white h-full flex flex-col z-10 shadow-2xl animate-slide-in-left">
             <div className="px-3 py-3 border-b border-[#F4F4F5] flex items-center justify-between">
               <img
                 src="/images/logo-sonkei.png"
