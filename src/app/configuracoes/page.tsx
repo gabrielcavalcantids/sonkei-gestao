@@ -246,8 +246,8 @@ export default function ConfiguracoesPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="rounded-xl bg-white border border-[#E5E7EB] p-4 space-y-2">
-              <Label className="mb-0 text-xs font-semibold text-[#111315]">
+            <div className="rounded-xl bg-white border border-[#E5E7EB] p-4 space-y-3">
+              <Label className="mb-1 text-xs font-semibold text-[#111315]">
                 Cores Padrão (Branca, Azul, Roxa, Infantis...)
               </Label>
               <CurrencyInput
@@ -258,8 +258,8 @@ export default function ConfiguracoesPage() {
                 className="text-base font-semibold h-12"
               />
             </div>
-            <div className="rounded-xl bg-white border border-[#E5E7EB] p-4 space-y-2">
-              <Label className="mb-0 text-xs font-semibold text-[#111315]">
+            <div className="rounded-xl bg-white border border-[#E5E7EB] p-4 space-y-3">
+              <Label className="mb-1 text-xs font-semibold text-[#111315]">
                 Cores Especiais (Marrom e Preta — Brim)
               </Label>
               <CurrencyInput

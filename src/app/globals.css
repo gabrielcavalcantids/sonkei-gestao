@@ -22,6 +22,16 @@
   border-color: var(--border);
 }
 
+/* Remove setas (spinners) nativas dos campos numéricos para visual mais limpo */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
 body {
   background-color: #FAFAFA;
   color: #111315;
