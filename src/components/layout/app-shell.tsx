@@ -16,7 +16,11 @@ import {
   Settings,
   X,
   Truck,
+  Sun,
+  Moon,
+  HelpCircle,
 } from "lucide-react";
+import { Modal } from "@/components/ui/modal";
 import { cn } from "@/lib/utils";
 import { estaUsandoSupabase } from "@/lib/repositories/supabase-client";
 import { useSonkei } from "@/lib/repositories/sonkei-store";
@@ -45,7 +49,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { estado } = useSonkei();
   const [drawerAberto, setDrawerAberto] = useState(false);
+  const [ajudaAberta, setAjudaAberta] = useState(false);
+  const [ehEscuro, setEhEscuro] = useState(false);
   const modoSupabase = estaUsandoSupabase();
+
+  useEffect(() => {
+    setEhEscuro(document.documentElement.classList.contains("dark"));
+  }, []);
+
+  function alternarTemaRapido() {
+    const root = document.documentElement;
+    const proximo = !root.classList.contains("dark");
+    root.classList.toggle("dark", proximo);
+    localStorage.setItem("sonkei_tema", proximo ? "escuro" : "claro");
+    setEhEscuro(proximo);
+  }
 
   const alertasEstoque = estado.materiasPrimas.filter(
     (m) => m.quantidadeDisponivel - m.quantidadeReservada <= m.estoqueMinimo
@@ -75,7 +93,32 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               className="w-full h-auto max-h-16 object-contain hidden dark:block"
             />
           </Link>
+          {/* Modal Guia Passo a Passo */}
+      <Modal
+        aberto={ajudaAberta}
+        aoFechar={() => setAjudaAberta(false)}
+        titulo="Como funciona o SONKEI Gestão"
+        descricao="Passo a passo do pedido até a entrega."
+      >
+        <div className="space-y-3 text-xs text-[#52525B] leading-relaxed">
+          <p>
+            <strong className="text-[#111315]">1. Ficha Técnica:</strong> defina as margens de corte (+15 cm tecido, +6 cm EVA), custos por faixa e preços sugeridos.
+          </p>
+          <p>
+            <strong className="text-[#111315]">2. Estoque:</strong> cadastre seus rolos de tecido (Oxford/Brim) e EVA (3mm/4mm) com o custo por metro.
+          </p>
+          <p>
+            <strong className="text-[#111315]">3. Orçamento → OP:</strong> monte o orçamento por grade de tamanhos e clique em <em>Aprovar e Gerar Ordem de Produção</em>. O material já fica reservado.
+          </p>
+          <p>
+            <strong className="text-[#111315]">4. Produção (Kanban):</strong> a costureira abre a <strong>Ficha</strong> de corte, avança para <strong>Corte</strong> (baixa automática do estoque), passa por <strong>Costura</strong> e <strong>Acabamento</strong>.
+          </p>
+          <p>
+            <strong className="text-[#111315]">5. Concluído:</strong> envie o aviso pronto pelo botão <strong>WhatsApp</strong>. Tudo fica salvo no histórico do Estoque para auditoria.
+          </p>
         </div>
+      </Modal>
+    </div>
 
         <nav className="flex-1 px-3 py-1 space-y-0.5 overflow-y-auto">
           {ITENS_SIDEBAR.map((item) => {
@@ -118,8 +161,58 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               )}
             />
             <span>{modoSupabase ? "Supabase ativo" : "Modo local"}</span>
-          </div>
+            {/* Modal Guia Passo a Passo */}
+      <Modal
+        aberto={ajudaAberta}
+        aoFechar={() => setAjudaAberta(false)}
+        titulo="Como funciona o SONKEI Gestão"
+        descricao="Passo a passo do pedido até a entrega."
+      >
+        <div className="space-y-3 text-xs text-[#52525B] leading-relaxed">
+          <p>
+            <strong className="text-[#111315]">1. Ficha Técnica:</strong> defina as margens de corte (+15 cm tecido, +6 cm EVA), custos por faixa e preços sugeridos.
+          </p>
+          <p>
+            <strong className="text-[#111315]">2. Estoque:</strong> cadastre seus rolos de tecido (Oxford/Brim) e EVA (3mm/4mm) com o custo por metro.
+          </p>
+          <p>
+            <strong className="text-[#111315]">3. Orçamento → OP:</strong> monte o orçamento por grade de tamanhos e clique em <em>Aprovar e Gerar Ordem de Produção</em>. O material já fica reservado.
+          </p>
+          <p>
+            <strong className="text-[#111315]">4. Produção (Kanban):</strong> a costureira abre a <strong>Ficha</strong> de corte, avança para <strong>Corte</strong> (baixa automática do estoque), passa por <strong>Costura</strong> e <strong>Acabamento</strong>.
+          </p>
+          <p>
+            <strong className="text-[#111315]">5. Concluído:</strong> envie o aviso pronto pelo botão <strong>WhatsApp</strong>. Tudo fica salvo no histórico do Estoque para auditoria.
+          </p>
         </div>
+      </Modal>
+    </div>
+          {/* Modal Guia Passo a Passo */}
+      <Modal
+        aberto={ajudaAberta}
+        aoFechar={() => setAjudaAberta(false)}
+        titulo="Como funciona o SONKEI Gestão"
+        descricao="Passo a passo do pedido até a entrega."
+      >
+        <div className="space-y-3 text-xs text-[#52525B] leading-relaxed">
+          <p>
+            <strong className="text-[#111315]">1. Ficha Técnica:</strong> defina as margens de corte (+15 cm tecido, +6 cm EVA), custos por faixa e preços sugeridos.
+          </p>
+          <p>
+            <strong className="text-[#111315]">2. Estoque:</strong> cadastre seus rolos de tecido (Oxford/Brim) e EVA (3mm/4mm) com o custo por metro.
+          </p>
+          <p>
+            <strong className="text-[#111315]">3. Orçamento → OP:</strong> monte o orçamento por grade de tamanhos e clique em <em>Aprovar e Gerar Ordem de Produção</em>. O material já fica reservado.
+          </p>
+          <p>
+            <strong className="text-[#111315]">4. Produção (Kanban):</strong> a costureira abre a <strong>Ficha</strong> de corte, avança para <strong>Corte</strong> (baixa automática do estoque), passa por <strong>Costura</strong> e <strong>Acabamento</strong>.
+          </p>
+          <p>
+            <strong className="text-[#111315]">5. Concluído:</strong> envie o aviso pronto pelo botão <strong>WhatsApp</strong>. Tudo fica salvo no histórico do Estoque para auditoria.
+          </p>
+        </div>
+      </Modal>
+    </div>
       </aside>
 
       {/* Header Mobile Limpo */}
@@ -146,16 +239,38 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           />
         </Link>
 
-        <Link
-          href="/estoque"
-          className="relative p-2 -mr-2 rounded-lg text-[#52525B] hover:text-[#111315]"
-          aria-label="Alertas de estoque"
-        >
-          <Bell strokeWidth={1.75} className="h-5 w-5" />
-          {alertasEstoque > 0 && (
-            <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#A88332]" />
-          )}
-        </Link>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setAjudaAberta(true)}
+            className="p-2 rounded-lg text-[#52525B] hover:text-[#111315] cursor-pointer"
+            aria-label="Como funciona"
+          >
+            <HelpCircle strokeWidth={1.75} className="h-5 w-5" />
+          </button>
+          <Link
+            href="/estoque"
+            className="relative p-2 rounded-lg text-[#52525B] hover:text-[#111315]"
+            aria-label="Alertas de estoque"
+          >
+            <Bell strokeWidth={1.75} className="h-5 w-5" />
+            {alertasEstoque > 0 && (
+              <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#A88332]" />
+            )}
+          </Link>
+          <button
+            type="button"
+            onClick={alternarTemaRapido}
+            className="p-2 -mr-2 rounded-lg text-[#52525B] hover:text-[#111315] cursor-pointer"
+            aria-label="Alternar tema"
+          >
+            {ehEscuro ? (
+              <Sun strokeWidth={1.75} className="h-5 w-5 text-[#A88332]" />
+            ) : (
+              <Moon strokeWidth={1.75} className="h-5 w-5" />
+            )}
+          </button>
+        </div>
       </header>
 
       {/* Drawer Mobile Minimalista */}
@@ -184,7 +299,32 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               >
                 <X className="h-5 w-5" />
               </button>
-            </div>
+              {/* Modal Guia Passo a Passo */}
+      <Modal
+        aberto={ajudaAberta}
+        aoFechar={() => setAjudaAberta(false)}
+        titulo="Como funciona o SONKEI Gestão"
+        descricao="Passo a passo do pedido até a entrega."
+      >
+        <div className="space-y-3 text-xs text-[#52525B] leading-relaxed">
+          <p>
+            <strong className="text-[#111315]">1. Ficha Técnica:</strong> defina as margens de corte (+15 cm tecido, +6 cm EVA), custos por faixa e preços sugeridos.
+          </p>
+          <p>
+            <strong className="text-[#111315]">2. Estoque:</strong> cadastre seus rolos de tecido (Oxford/Brim) e EVA (3mm/4mm) com o custo por metro.
+          </p>
+          <p>
+            <strong className="text-[#111315]">3. Orçamento → OP:</strong> monte o orçamento por grade de tamanhos e clique em <em>Aprovar e Gerar Ordem de Produção</em>. O material já fica reservado.
+          </p>
+          <p>
+            <strong className="text-[#111315]">4. Produção (Kanban):</strong> a costureira abre a <strong>Ficha</strong> de corte, avança para <strong>Corte</strong> (baixa automática do estoque), passa por <strong>Costura</strong> e <strong>Acabamento</strong>.
+          </p>
+          <p>
+            <strong className="text-[#111315]">5. Concluído:</strong> envie o aviso pronto pelo botão <strong>WhatsApp</strong>. Tudo fica salvo no histórico do Estoque para auditoria.
+          </p>
+        </div>
+      </Modal>
+    </div>
 
             <nav className="flex-1 p-3 space-y-0.5 overflow-y-auto">
               {ITENS_SIDEBAR.map((item) => {
@@ -218,8 +358,58 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 );
               })}
             </nav>
-          </div>
+            {/* Modal Guia Passo a Passo */}
+      <Modal
+        aberto={ajudaAberta}
+        aoFechar={() => setAjudaAberta(false)}
+        titulo="Como funciona o SONKEI Gestão"
+        descricao="Passo a passo do pedido até a entrega."
+      >
+        <div className="space-y-3 text-xs text-[#52525B] leading-relaxed">
+          <p>
+            <strong className="text-[#111315]">1. Ficha Técnica:</strong> defina as margens de corte (+15 cm tecido, +6 cm EVA), custos por faixa e preços sugeridos.
+          </p>
+          <p>
+            <strong className="text-[#111315]">2. Estoque:</strong> cadastre seus rolos de tecido (Oxford/Brim) e EVA (3mm/4mm) com o custo por metro.
+          </p>
+          <p>
+            <strong className="text-[#111315]">3. Orçamento → OP:</strong> monte o orçamento por grade de tamanhos e clique em <em>Aprovar e Gerar Ordem de Produção</em>. O material já fica reservado.
+          </p>
+          <p>
+            <strong className="text-[#111315]">4. Produção (Kanban):</strong> a costureira abre a <strong>Ficha</strong> de corte, avança para <strong>Corte</strong> (baixa automática do estoque), passa por <strong>Costura</strong> e <strong>Acabamento</strong>.
+          </p>
+          <p>
+            <strong className="text-[#111315]">5. Concluído:</strong> envie o aviso pronto pelo botão <strong>WhatsApp</strong>. Tudo fica salvo no histórico do Estoque para auditoria.
+          </p>
         </div>
+      </Modal>
+    </div>
+          {/* Modal Guia Passo a Passo */}
+      <Modal
+        aberto={ajudaAberta}
+        aoFechar={() => setAjudaAberta(false)}
+        titulo="Como funciona o SONKEI Gestão"
+        descricao="Passo a passo do pedido até a entrega."
+      >
+        <div className="space-y-3 text-xs text-[#52525B] leading-relaxed">
+          <p>
+            <strong className="text-[#111315]">1. Ficha Técnica:</strong> defina as margens de corte (+15 cm tecido, +6 cm EVA), custos por faixa e preços sugeridos.
+          </p>
+          <p>
+            <strong className="text-[#111315]">2. Estoque:</strong> cadastre seus rolos de tecido (Oxford/Brim) e EVA (3mm/4mm) com o custo por metro.
+          </p>
+          <p>
+            <strong className="text-[#111315]">3. Orçamento → OP:</strong> monte o orçamento por grade de tamanhos e clique em <em>Aprovar e Gerar Ordem de Produção</em>. O material já fica reservado.
+          </p>
+          <p>
+            <strong className="text-[#111315]">4. Produção (Kanban):</strong> a costureira abre a <strong>Ficha</strong> de corte, avança para <strong>Corte</strong> (baixa automática do estoque), passa por <strong>Costura</strong> e <strong>Acabamento</strong>.
+          </p>
+          <p>
+            <strong className="text-[#111315]">5. Concluído:</strong> envie o aviso pronto pelo botão <strong>WhatsApp</strong>. Tudo fica salvo no histórico do Estoque para auditoria.
+          </p>
+        </div>
+      </Modal>
+    </div>
       )}
 
       {/* Conteúdo Principal */}
@@ -229,7 +419,32 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           className="max-w-6xl mx-auto px-4 py-5 md:px-8 md:py-8 animate-page-in"
         >
           {children}
+          {/* Modal Guia Passo a Passo */}
+      <Modal
+        aberto={ajudaAberta}
+        aoFechar={() => setAjudaAberta(false)}
+        titulo="Como funciona o SONKEI Gestão"
+        descricao="Passo a passo do pedido até a entrega."
+      >
+        <div className="space-y-3 text-xs text-[#52525B] leading-relaxed">
+          <p>
+            <strong className="text-[#111315]">1. Ficha Técnica:</strong> defina as margens de corte (+15 cm tecido, +6 cm EVA), custos por faixa e preços sugeridos.
+          </p>
+          <p>
+            <strong className="text-[#111315]">2. Estoque:</strong> cadastre seus rolos de tecido (Oxford/Brim) e EVA (3mm/4mm) com o custo por metro.
+          </p>
+          <p>
+            <strong className="text-[#111315]">3. Orçamento → OP:</strong> monte o orçamento por grade de tamanhos e clique em <em>Aprovar e Gerar Ordem de Produção</em>. O material já fica reservado.
+          </p>
+          <p>
+            <strong className="text-[#111315]">4. Produção (Kanban):</strong> a costureira abre a <strong>Ficha</strong> de corte, avança para <strong>Corte</strong> (baixa automática do estoque), passa por <strong>Costura</strong> e <strong>Acabamento</strong>.
+          </p>
+          <p>
+            <strong className="text-[#111315]">5. Concluído:</strong> envie o aviso pronto pelo botão <strong>WhatsApp</strong>. Tudo fica salvo no histórico do Estoque para auditoria.
+          </p>
         </div>
+      </Modal>
+    </div>
       </main>
 
       {/* Bottom Nav Mobile Translúcida Clara */}
@@ -259,6 +474,31 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           );
         })}
       </nav>
+      {/* Modal Guia Passo a Passo */}
+      <Modal
+        aberto={ajudaAberta}
+        aoFechar={() => setAjudaAberta(false)}
+        titulo="Como funciona o SONKEI Gestão"
+        descricao="Passo a passo do pedido até a entrega."
+      >
+        <div className="space-y-3 text-xs text-[#52525B] leading-relaxed">
+          <p>
+            <strong className="text-[#111315]">1. Ficha Técnica:</strong> defina as margens de corte (+15 cm tecido, +6 cm EVA), custos por faixa e preços sugeridos.
+          </p>
+          <p>
+            <strong className="text-[#111315]">2. Estoque:</strong> cadastre seus rolos de tecido (Oxford/Brim) e EVA (3mm/4mm) com o custo por metro.
+          </p>
+          <p>
+            <strong className="text-[#111315]">3. Orçamento → OP:</strong> monte o orçamento por grade de tamanhos e clique em <em>Aprovar e Gerar Ordem de Produção</em>. O material já fica reservado.
+          </p>
+          <p>
+            <strong className="text-[#111315]">4. Produção (Kanban):</strong> a costureira abre a <strong>Ficha</strong> de corte, avança para <strong>Corte</strong> (baixa automática do estoque), passa por <strong>Costura</strong> e <strong>Acabamento</strong>.
+          </p>
+          <p>
+            <strong className="text-[#111315]">5. Concluído:</strong> envie o aviso pronto pelo botão <strong>WhatsApp</strong>. Tudo fica salvo no histórico do Estoque para auditoria.
+          </p>
+        </div>
+      </Modal>
     </div>
   );
 }

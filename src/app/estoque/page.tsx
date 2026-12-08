@@ -68,6 +68,7 @@ export default function EstoquePage() {
   const [comprimentoRoloM, setComprimentoRoloM] = useState("50");
   const [espessuraMm, setEspessuraMm] = useState("");
   const [fornecedor, setFornecedor] = useState("");
+  const [erroFornecedor, setErroFornecedor] = useState("");
   const [custoMedio, setCustoMedio] = useState("5.40");
   const [quantidadeDisponivel, setQuantidadeDisponivel] = useState("0");
   const [estoqueMinimo, setEstoqueMinimo] = useState("10");
@@ -115,6 +116,15 @@ export default function EstoquePage() {
 
   function handleSalvarMp(e: React.FormEvent) {
     e.preventDefault();
+    const listaFornecedores = estado.fornecedores || [];
+    const fornValido = listaFornecedores.find(
+      (f) => f.nome.toLowerCase() === fornecedor.trim().toLowerCase()
+    );
+    if (!fornValido) {
+      setErroFornecedor("Selecione um fornecedor cadastrado.");
+      return;
+    }
+    setErroFornecedor("");
     salvarMateriaPrima({
       id: mpEditando?.id,
       nome: nome.trim(),
@@ -124,7 +134,7 @@ export default function EstoquePage() {
       larguraCm: larguraCm ? Number(larguraCm) : undefined,
       comprimentoRoloM: comprimentoRoloM ? Number(comprimentoRoloM) : undefined,
       espessuraMm: espessuraMm ? Number(espessuraMm) : undefined,
-      fornecedor: fornecedor.trim() || "Não informado",
+      fornecedor: fornValido.nome,
       custoMedio: Number((Number(custoMedio) || 0).toFixed(2)),
       quantidadeDisponivel: Number((Number(quantidadeDisponivel) || 0).toFixed(1)),
       quantidadeReservada: mpEditando?.quantidadeReservada || 0,
@@ -615,15 +625,15 @@ export default function EstoquePage() {
         </Card>
       )}
 
-      {/* Modal Cadastro/Edição MP */}
+      {/* Modal Cadastro/Edição Material */}
       <Modal
         aberto={modalMpAberto}
         aoFechar={() => setModalMpAberto(false)}
-        titulo={mpEditando ? "Editar Matéria-Prima" : "Nova Matéria-Prima"}
+        titulo={mpEditando ? "Editar Material" : "Novo Material"}
       >
-        <form onSubmit={handleSalvarMp} className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="sm:col-span-2">
+        <form onSubmit={handleSalvarMp} className="space-y-3">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+            <div className="col-span-2">
               <Label>Nome do Material</Label>
               <Input
                 required
@@ -663,7 +673,7 @@ export default function EstoquePage() {
               />
             </div>
             {(tipo === "tecido" || tipo === "eva") && (
-              <div className="sm:col-span-2">
+              <div className="col-span-2">
                 <Label>
                   {tipo === "tecido"
                     ? "Tipo de tecido (define a regra por cor)"
@@ -690,27 +700,52 @@ export default function EstoquePage() {
               </div>
             )}
             <div>
-              <Label>Largura do rolo (cm)</Label>
-              <Input
-                type="number"
-                value={larguraCm}
-                onChange={(e) => setLarguraCm(e.target.value)}
-              />
+              <Label>Largura do rolo</Label>
+              <div className="relative">
+                <Input
+                  type="number"
+                  value={larguraCm}
+                  onChange={(e) => setLarguraCm(e.target.value)}
+                  className="pr-10 tabular-nums"
+                />
+                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-[#71717A]">
+                  cm
+                </span>
+              </div>
             </div>
             <div>
-              <Label>Comprimento do rolo (m)</Label>
-              <Input
-                type="number"
-                value={comprimentoRoloM}
-                onChange={(e) => setComprimentoRoloM(e.target.value)}
-              />
+              <Label>Comprimento do rolo</Label>
+              <div className="relative">
+                <Input
+                  type="number"
+                  value={comprimentoRoloM}
+                  onChange={(e) => setComprimentoRoloM(e.target.value)}
+                  className="pr-10 tabular-nums"
+                />
+                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-[#71717A]">
+                  m
+                </span>
+              </div>
             </div>
             <div>
               <Label>Fornecedor</Label>
               <Input
+                list="lista-fornecedores-mp"
                 value={fornecedor}
-                onChange={(e) => setFornecedor(e.target.value)}
+                onChange={(e) => {
+                  setFornecedor(e.target.value);
+                  setErroFornecedor("");
+                }}
+                placeholder="Digite ou selecione..."
               />
+              <datalist id="lista-fornecedores-mp">
+                {(estado.fornecedores || []).map((f) => (
+                  <option key={f.id} value={f.nome} />
+                ))}
+              </datalist>
+              {erroFornecedor && (
+                <p className="text-[11px] text-red-600 mt-1">{erroFornecedor}</p>
+              )}
             </div>
             <div>
               <Label>Custo médio (R$)</Label>
@@ -721,21 +756,33 @@ export default function EstoquePage() {
             </div>
             <div>
               <Label>Quantidade disponível</Label>
-              <Input
-                type="number"
-                step="0.1"
-                value={quantidadeDisponivel}
-                onChange={(e) => setQuantidadeDisponivel(e.target.value)}
-              />
+              <div className="relative">
+                <Input
+                  type="number"
+                  step="0.1"
+                  value={quantidadeDisponivel}
+                  onChange={(e) => setQuantidadeDisponivel(e.target.value)}
+                  className="pr-12 tabular-nums"
+                />
+                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-[#71717A]">
+                  {unidade}
+                </span>
+              </div>
             </div>
             <div>
               <Label>Estoque mínimo</Label>
-              <Input
-                type="number"
-                step="0.1"
-                value={estoqueMinimo}
-                onChange={(e) => setEstoqueMinimo(e.target.value)}
-              />
+              <div className="relative">
+                <Input
+                  type="number"
+                  step="0.1"
+                  value={estoqueMinimo}
+                  onChange={(e) => setEstoqueMinimo(e.target.value)}
+                  className="pr-12 tabular-nums"
+                />
+                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-[#71717A]">
+                  {unidade}
+                </span>
+              </div>
             </div>
             <div>
               <Label>Unidade</Label>

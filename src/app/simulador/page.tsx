@@ -29,6 +29,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CurrencyInput, Input, Label, Select } from "@/components/ui/input";
 import { formatarMoeda, formatarNumero } from "@/lib/utils";
+import { FaixaIcone } from "@/components/ui/faixa-icone";
 
 export default function SimuladorPage() {
   const { estado } = useSonkei();
@@ -134,10 +135,7 @@ export default function SimuladorPage() {
                         : "border-[#DCE3EA] bg-white text-[#5B6B7C] hover:bg-[#F4F6F8]"
                     }`}
                   >
-                    <span
-                      className="h-3.5 w-3.5 rounded-full border border-black/15 shrink-0"
-                      style={{ backgroundColor: HEX_COR_FAIXA[c] }}
-                    />
+                    <FaixaIcone cor={c} className="h-6 w-2.5" />
                     <span className="truncate">{c}</span>
                   </button>
                 ))}

@@ -19,6 +19,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input, Label, Select } from "@/components/ui/input";
 import { Modal } from "@/components/ui/modal";
 import { formatarMoeda, formatarNumero, gerarId } from "@/lib/utils";
+import { FaixaIcone } from "@/components/ui/faixa-icone";
 
 const PROGRESSO_ETAPA: Record<StatusKanban, { label: string; pct: number }> = {
   aguardando: { label: "Aguardando", pct: 15 },
@@ -259,14 +260,17 @@ export default function DashboardPage() {
 
                     <div className="flex-1 min-w-0 space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
-                        <div className="min-w-0">
-                          <p className="text-sm font-medium text-[#111315] truncate">
-                            {primeiro?.cor || "Mistas"} • {primeiro?.tamanho} ({totalUn} un)
-                          </p>
-                          <p className="text-xs text-[#71717A] truncate">
-                            {op.numero}
-                            {op.loteLabel ? ` · ${op.loteLabel}` : ""} · {op.clienteNome}
-                          </p>
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          {primeiro && <FaixaIcone cor={primeiro.cor} className="h-7 w-2.5" />}
+                          <div className="min-w-0">
+                            <p className="text-sm font-medium text-[#111315] truncate">
+                              {primeiro?.cor || "Mistas"} • {primeiro?.tamanho} ({totalUn} un)
+                            </p>
+                            <p className="text-xs text-[#71717A] truncate">
+                              {op.numero}
+                              {op.loteLabel ? ` · ${op.loteLabel}` : ""} · {op.clienteNome}
+                            </p>
+                          </div>
                         </div>
                         <Badge variant="secondary">{prog.label}</Badge>
                       </div>
@@ -330,7 +334,7 @@ export default function DashboardPage() {
                   <div className="h-1.5 rounded-full bg-[#F4F4F5] overflow-hidden">
                     <div
                       className={`h-full rounded-full ${
-                        baixo ? "bg-red-500" : "bg-[#111315]"
+                        baixo ? "bg-red-500" : "bg-[#A88332]"
                       }`}
                       style={{ width: `${pct}%` }}
                     />

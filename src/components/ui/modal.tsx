@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 
 interface ModalProps {
@@ -20,10 +21,10 @@ export function Modal({
   children,
   larguraMaxima = "max-w-xl",
 }: ModalProps) {
-  if (!aberto) return null;
+  if (!aberto || typeof document === "undefined") return null;
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 sm:p-4 backdrop-blur-sm">
+  return createPortal(
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/55 p-3 sm:p-4 backdrop-blur-sm">
       <div
         className={`w-full ${larguraMaxima} max-h-[92vh] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-2xl bg-white shadow-xl border border-[#DCE3EA]`}
       >
@@ -45,7 +46,8 @@ export function Modal({
         </div>
         <div className="p-4 sm:p-5">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
@@ -66,10 +68,10 @@ export function ConfirmModal({
   mensagem,
   textoConfirmar = "Sim, excluir",
 }: ConfirmModalProps) {
-  if (!aberto) return null;
+  if (!aberto || typeof document === "undefined") return null;
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm">
+  return createPortal(
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm">
       <div className="w-full max-w-sm rounded-2xl bg-white shadow-xl border border-[#DCE3EA] p-5 space-y-4">
         <div className="space-y-1">
           <h3 className="text-base font-bold text-[#111315]">{titulo}</h3>
@@ -95,6 +97,7 @@ export function ConfirmModal({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

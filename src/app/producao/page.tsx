@@ -40,6 +40,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input, Label, Select } from "@/components/ui/input";
 import { Modal } from "@/components/ui/modal";
 import { formatarData, formatarNumero, gerarId } from "@/lib/utils";
+import { FaixaIcone } from "@/components/ui/faixa-icone";
 
 const COLUNAS: { id: StatusKanban; titulo: string; pct: number }[] = [
   { id: "aguardando", titulo: "Aguardando", pct: 15 },
@@ -397,18 +398,21 @@ export default function ProducaoPage() {
                       </Badge>
                     </div>
 
-                    <div>
-                      <p className="text-sm font-semibold text-[#111315]">
-                        {op.itens
-                          .map((i) => `${i.cor} ${i.tamanho} (${i.quantidade}x)`)
-                          .join(" · ")}
-                      </p>
-                      <p className="text-xs text-[#71717A] mt-0.5">
-                        {op.clienteNome} · {totalUn} unidades
-                        {op.dataEntrega
-                          ? ` · Entrega ${formatarData(op.dataEntrega)}`
-                          : ""}
-                      </p>
+                    <div className="flex items-center gap-2.5">
+                      {primeiro && <FaixaIcone cor={primeiro.cor} className="h-8 w-2.5" />}
+                      <div>
+                        <p className="text-sm font-semibold text-[#111315]">
+                          {op.itens
+                            .map((i) => `${i.cor} ${i.tamanho} (${i.quantidade}x)`)
+                            .join(" · ")}
+                        </p>
+                        <p className="text-xs text-[#71717A] mt-0.5">
+                          {op.clienteNome} · {totalUn} unidades
+                          {op.dataEntrega
+                            ? ` · Entrega ${formatarData(op.dataEntrega)}`
+                            : ""}
+                        </p>
+                      </div>
                     </div>
 
                     <div className="flex items-center gap-2.5">

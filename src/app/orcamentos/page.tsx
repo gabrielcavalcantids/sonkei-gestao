@@ -33,6 +33,7 @@ import { Badge } from "@/components/ui/badge";
 import { CurrencyInput, Input, Label, Select, Textarea } from "@/components/ui/input";
 import { ConfirmModal, Modal } from "@/components/ui/modal";
 import { formatarData, formatarMoeda, gerarId } from "@/lib/utils";
+import { FaixaIcone } from "@/components/ui/faixa-icone";
 
 const BADGE_STATUS: Record<
   StatusOrcamento,
@@ -68,8 +69,9 @@ export default function OrcamentosPage() {
     "Prazo de produção: 7 dias úteis após aprovação."
   );
 
-  // Grade rápida de tamanhos por cor
+  // Grade rápida de tamanhos por cor e categoria
   const [corItem, setCorItem] = useState<CorFaixa>("Branca");
+  const [categoriaGrade, setCategoriaGrade] = useState<"Adulto" | "Infantil">("Adulto");
   const [precoItem, setPrecoItem] = useState(
     estado.configuracoes.precoVendaSugeridoPadrao
   );
@@ -218,8 +220,9 @@ export default function OrcamentosPage() {
                   {orc.itens.map((item) => (
                     <span
                       key={item.id}
-                      className="text-xs bg-[#F4F6F8] border border-[#DCE3EA] rounded-lg px-2.5 py-1 text-[#17212B]"
+                      className="inline-flex items-center gap-1.5 text-xs bg-[#F4F6F8] border border-[#DCE3EA] rounded-lg px-2.5 py-1 text-[#17212B]"
                     >
+                      <FaixaIcone cor={item.cor} className="h-4 w-1.5" />
                       <strong>{item.quantidade}x</strong> {item.cor} ({item.tamanho}) —{" "}
                       {formatarMoeda(item.precoUnitario)}
                     </span>
@@ -340,9 +343,9 @@ export default function OrcamentosPage() {
             <p className="text-[11px] font-bold uppercase text-[#5B6B7C]">
               Grade Rápida por Cor
             </p>
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-3 gap-2">
               <div>
-                <Label>Cor da Faixa</Label>
+                <Label>Cor</Label>
                 <Select
                   value={corItem}
                   className="h-9 text-xs"
@@ -365,6 +368,19 @@ export default function OrcamentosPage() {
                 </Select>
               </div>
               <div>
+                <Label>Categoria</Label>
+                <Select
+                  value={categoriaGrade}
+                  onChange={(e) =>
+                    setCategoriaGrade(e.target.value as "Adulto" | "Infantil")
+                  }
+                  className="h-9 text-xs"
+                >
+                  <option value="Adulto">Adulto (A0–A5)</option>
+                  <option value="Infantil">Infantil (M0–M4)</option>
+                </Select>
+              </div>
+              <div>
                 <Label>Preço Unitário</Label>
                 <CurrencyInput
                   value={precoItem}
@@ -374,10 +390,9 @@ export default function OrcamentosPage() {
               </div>
             </div>
 
-            <div className="space-y-1.5">
-              <p className="text-[11px] font-semibold text-[#5B6B7C]">Adulto</p>
-              <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
-                {TABELA_MEDIDAS.filter((m) => m.categoria === "Adulto").map((m) => (
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+              {TABELA_MEDIDAS.filter((m) => m.categoria === categoriaGrade).map(
+                (m) => (
                   <div key={m.tamanho} className="text-center">
                     <span className="text-[10px] font-bold text-[#17212B] block mb-0.5">
                       {m.tamanho}
@@ -396,32 +411,8 @@ export default function OrcamentosPage() {
                       className="h-8 text-xs text-center px-1"
                     />
                   </div>
-                ))}
-              </div>
-
-              <p className="text-[11px] font-semibold text-[#5B6B7C] pt-0.5">Infantil</p>
-              <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
-                {TABELA_MEDIDAS.filter((m) => m.categoria === "Infantil").map((m) => (
-                  <div key={m.tamanho} className="text-center">
-                    <span className="text-[10px] font-bold text-[#17212B] block mb-0.5">
-                      {m.tamanho}
-                    </span>
-                    <Input
-                      type="number"
-                      min={0}
-                      placeholder="0"
-                      value={gradeQtds[m.tamanho] || ""}
-                      onChange={(e) =>
-                        setGradeQtds((prev) => ({
-                          ...prev,
-                          [m.tamanho]: Number(e.target.value) || 0,
-                        }))
-                      }
-                      className="h-8 text-xs text-center px-1"
-                    />
-                  </div>
-                ))}
-              </div>
+                )
+              )}
             </div>
 
             <Button
