@@ -71,7 +71,7 @@ export default function ConfiguracoesPage() {
               Baseadas na tabela física da máquina (referencias/tabela-medidas.jpg).
             </CardDescription>
           </CardHeader>
-          <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <CardContent className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             <div>
               <Label>Margem de corte do tecido</Label>
               <InputComUnidade
@@ -150,7 +150,7 @@ export default function ConfiguracoesPage() {
               Medidas usadas para calcular quantos chaveiros rendem com as sobras de corte.
             </CardDescription>
           </CardHeader>
-          <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <CardContent className="grid grid-cols-2 gap-3 sm:gap-4">
             <div>
               <Label>Largura do corte do chaveiro</Label>
               <InputComUnidade
@@ -185,7 +185,7 @@ export default function ConfiguracoesPage() {
               Somados automaticamente ao custo do tecido e do E.V.A. no Simulador.
             </CardDescription>
           </CardHeader>
-          <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <CardContent className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             <div>
               <Label>Mão de obra por faixa</Label>
               <CurrencyInput
@@ -245,7 +245,7 @@ export default function ConfiguracoesPage() {
               Valores padrão preenchidos automaticamente ao montar orçamentos e simulações.
             </CardDescription>
           </CardHeader>
-          <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <CardContent className="grid grid-cols-2 gap-3 sm:gap-4">
             <div className="rounded-xl bg-white border border-[#E5E7EB] p-4 space-y-3">
               <Label className="mb-1 text-xs font-semibold text-[#111315]">
                 Cores Padrão (Branca, Azul, Roxa, Infantis...)
