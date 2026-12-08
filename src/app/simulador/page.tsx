@@ -316,8 +316,8 @@ export default function SimuladorPage() {
               <div
                 className={`flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm ${
                   faltaTecido || faltaEva
-                    ? "bg-[#C94242]/10 text-[#992525] border border-[#C94242]/30"
-                    : "bg-[#27966A]/10 text-[#1E7552] border border-[#27966A]/30"
+                    ? "bg-[#C94242]/10 text-[#992525] dark:text-red-300 border border-[#C94242]/30"
+                    : "bg-[#27966A]/10 text-[#1E7552] dark:text-emerald-300 border border-[#27966A]/30"
                 }`}
               >
                 {faltaTecido || faltaEva ? (
