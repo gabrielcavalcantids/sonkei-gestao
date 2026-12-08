@@ -300,20 +300,44 @@ export default function EstoquePage() {
   return (
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#111315]">
-            Estoque
-          </h1>
-          <p className="text-xs sm:text-sm text-[#71717A] mt-0.5">
-            Rolos de tecido, EVA, retalhos aproveitáveis e movimentações.
-          </p>
-        </div>
-        <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 shrink-0">
-          <Button variant="outline" size="sm" onClick={exportarEstoqueCsv} className="w-full sm:w-auto">
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#111315]">
+              Estoque
+            </h1>
+            <p className="text-xs sm:text-sm text-[#71717A] mt-0.5">
+              Rolos de tecido, EVA e movimentações.
+            </p>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={exportarEstoqueCsv}
+            className="sm:hidden shrink-0"
+            title="Exportar CSV"
+          >
             <Download className="h-4 w-4" />
-            Exportar CSV
+            CSV
           </Button>
-          <Button variant="outline" size="sm" onClick={abrirModalPedidoReposicao} className="w-full sm:w-auto">
+        </div>
+
+        <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 shrink-0">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={exportarEstoqueCsv}
+            className="hidden sm:inline-flex"
+            title="Exportar CSV"
+          >
+            <Download className="h-4 w-4" />
+            CSV
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={abrirModalPedidoReposicao}
+            className="w-full sm:w-auto"
+          >
             <ShoppingCart className="h-4 w-4 text-[#A88332]" />
             Reposição ({listaCompras.length})
           </Button>
@@ -409,7 +433,20 @@ export default function EstoquePage() {
             </Select>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          {materiaisFiltrados.length === 0 ? (
+            <Card>
+              <CardContent className="py-12 px-4 text-center space-y-2">
+                <Package className="h-10 w-10 text-[#A1A1AA] mx-auto" strokeWidth={1.5} />
+                <p className="text-sm font-semibold text-[#111315]">
+                  Não há nenhum item adicionado
+                </p>
+                <p className="text-xs text-[#71717A]">
+                  Clique em <strong>Adicionar material</strong> para cadastrar seu primeiro rolo ou insumo.
+                </p>
+              </CardContent>
+            </Card>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
             {materiaisFiltrados.map((mp) => {
               const saldoLivre = Number(
                 (mp.quantidadeDisponivel - mp.quantidadeReservada).toFixed(2)
@@ -513,7 +550,8 @@ export default function EstoquePage() {
                 </Card>
               );
             })}
-          </div>
+            </div>
+          )}
         </div>
       )}
 
