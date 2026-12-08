@@ -41,6 +41,8 @@ export interface ConfiguracaoProducao {
   grauzeiraFinalCm: number; // Padrão PRD: 14
   grauzeiraCorteLarguraCm: number; // Padrão PRD: 12
   grauzeiraCorteComprimentoCm: number; // Padrão PRD: 18
+  chaveiroLarguraCm?: number; // Medida para aproveitamento de sobras
+  chaveiroComprimentoCm?: number;
   // Custos pendentes no PRD (editáveis — sinalizados como exemplo até confirmação)
   custoMaoDeObraPorFaixa: number;
   custoLinhaPorFaixa: number;

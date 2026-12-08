@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Save, CheckCircle2 } from "lucide-react";
+import { Save, CheckCircle2, Scissors, KeyRound, Coins, Tag } from "lucide-react";
 import { useSonkei } from "@/lib/repositories/sonkei-store";
 import { TABELA_MEDIDAS } from "@/lib/calculo/motor-producao";
 import type { ConfiguracaoProducao } from "@/lib/types/dominio";
@@ -10,6 +10,20 @@ import { Button } from "@/components/ui/button";
 import { CurrencyInput, Input, Label } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { formatarNumero } from "@/lib/utils";
+
+function InputComUnidade({
+  unidade,
+  ...props
+}: React.InputHTMLAttributes<HTMLInputElement> & { unidade: string }) {
+  return (
+    <div className="relative">
+      <Input {...props} className="pr-10 tabular-nums" />
+      <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-[#71717A]">
+        {unidade}
+      </span>
+    </div>
+  );
+}
 
 export default function ConfiguracoesPage() {
   const { estado, atualizarConfiguracoes } = useSonkei();
@@ -37,24 +51,31 @@ export default function ConfiguracoesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#17212B]">Ficha Técnica</h1>
-        <p className="text-sm text-[#5B6B7C]">
-          Regras de corte, tabela de medidas, custos de insumos e preços da confecção.
+        <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#111315]">
+          Ficha Técnica
+        </h1>
+        <p className="text-xs sm:text-sm text-[#71717A] mt-0.5">
+          Regras de corte, medidas de chaveiros, custos unitários e preços sugeridos.
         </p>
       </div>
 
-      <form onSubmit={handleSalvar} className="space-y-6">
+      <form onSubmit={handleSalvar} className="space-y-5">
+        {/* 1. Regras de Corte */}
         <Card>
-          <CardHeader>
-            <CardTitle>Regras de Corte e Medidas</CardTitle>
+          <CardHeader className="pb-3">
+            <CardTitle className="flex items-center gap-2">
+              <Scissors className="h-4 w-4 text-[#A88332]" />
+              Regras de Corte e Medidas
+            </CardTitle>
             <CardDescription>
               Baseadas na tabela física da máquina (referencias/tabela-medidas.jpg).
             </CardDescription>
           </CardHeader>
           <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
-              <Label>Margem de corte do tecido (cm)</Label>
-              <Input
+              <Label>Margem de corte do tecido</Label>
+              <InputComUnidade
+                unidade="cm"
                 type="number"
                 step="0.5"
                 value={form.margemCorteTecidoCm}
@@ -62,8 +83,9 @@ export default function ConfiguracoesPage() {
               />
             </div>
             <div>
-              <Label>Margem de corte do E.V.A. (cm)</Label>
-              <Input
+              <Label>Margem de corte do E.V.A.</Label>
+              <InputComUnidade
+                unidade="cm"
                 type="number"
                 step="0.5"
                 value={form.margemCorteEvaCm}
@@ -71,8 +93,9 @@ export default function ConfiguracoesPage() {
               />
             </div>
             <div>
-              <Label>Largura da tira de tecido (cm)</Label>
-              <Input
+              <Label>Largura da tira de tecido</Label>
+              <InputComUnidade
+                unidade="cm"
                 type="number"
                 step="0.5"
                 value={form.larguraTiraTecidoCm}
@@ -80,8 +103,9 @@ export default function ConfiguracoesPage() {
               />
             </div>
             <div>
-              <Label>Largura da tira de E.V.A. (cm)</Label>
-              <Input
+              <Label>Largura da tira de E.V.A.</Label>
+              <InputComUnidade
+                unidade="cm"
                 type="number"
                 step="0.1"
                 value={form.larguraTiraEvaCm}
@@ -89,17 +113,21 @@ export default function ConfiguracoesPage() {
               />
             </div>
             <div>
-              <Label>Grauzeira — Largura de corte (cm)</Label>
-              <Input
+              <Label>Grauzeira — Largura de corte</Label>
+              <InputComUnidade
+                unidade="cm"
                 type="number"
                 step="0.5"
                 value={form.grauzeiraCorteLarguraCm}
-                onChange={(e) => alterar("grauzeiraCorteLarguraCm", e.target.value)}
+                onChange={(e) =>
+                  alterar("grauzeiraCorteLarguraCm", e.target.value)
+                }
               />
             </div>
             <div>
-              <Label>Grauzeira — Comprimento de corte (cm)</Label>
-              <Input
+              <Label>Grauzeira — Comprimento de corte</Label>
+              <InputComUnidade
+                unidade="cm"
                 type="number"
                 step="0.5"
                 value={form.grauzeiraCorteComprimentoCm}
@@ -111,41 +139,139 @@ export default function ConfiguracoesPage() {
           </CardContent>
         </Card>
 
+        {/* 2. Chaveiros (Aproveitamento de Sobras) */}
         <Card>
-          <CardHeader>
-            <CardTitle>Custos Unitários e Preços de Venda (Editáveis)</CardTitle>
+          <CardHeader className="pb-3">
+            <CardTitle className="flex items-center gap-2">
+              <KeyRound className="h-4 w-4 text-[#A88332]" />
+              Chaveiros (Aproveitamento de Sobras)
+            </CardTitle>
             <CardDescription>
-              Usados automaticamente no Simulador de Produção e nos Orçamentos.
+              Medidas usadas para calcular quantos chaveiros rendem com as sobras de corte.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <Label>Largura do corte do chaveiro</Label>
+              <InputComUnidade
+                unidade="cm"
+                type="number"
+                step="0.5"
+                value={form.chaveiroLarguraCm ?? 0}
+                onChange={(e) => alterar("chaveiroLarguraCm", e.target.value)}
+              />
+            </div>
+            <div>
+              <Label>Comprimento do corte do chaveiro</Label>
+              <InputComUnidade
+                unidade="cm"
+                type="number"
+                step="0.5"
+                value={form.chaveiroComprimentoCm ?? 0}
+                onChange={(e) => alterar("chaveiroComprimentoCm", e.target.value)}
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* 3. Custos Unitários */}
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="flex items-center gap-2">
+              <Coins className="h-4 w-4 text-[#A88332]" />
+              Custos Unitários por Faixa
+            </CardTitle>
+            <CardDescription>
+              Somados automaticamente ao custo do tecido e do E.V.A. no Simulador.
             </CardDescription>
           </CardHeader>
           <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
-              <Label>Mão de obra por faixa (R$)</Label>
-              <CurrencyInput value={form.custoMaoDeObraPorFaixa} onValueChange={(v) => setForm((prev) => ({ ...prev, custoMaoDeObraPorFaixa: v }))} />
+              <Label>Mão de obra por faixa</Label>
+              <CurrencyInput
+                value={form.custoMaoDeObraPorFaixa}
+                onValueChange={(v) =>
+                  setForm((prev) => ({ ...prev, custoMaoDeObraPorFaixa: v }))
+                }
+              />
             </div>
             <div>
-              <Label>Linha de costura por faixa (R$)</Label>
-              <CurrencyInput value={form.custoLinhaPorFaixa} onValueChange={(v) => setForm((prev) => ({ ...prev, custoLinhaPorFaixa: v }))} />
+              <Label>Linha de costura por faixa</Label>
+              <CurrencyInput
+                value={form.custoLinhaPorFaixa}
+                onValueChange={(v) =>
+                  setForm((prev) => ({ ...prev, custoLinhaPorFaixa: v }))
+                }
+              />
             </div>
             <div>
-              <Label>Etiqueta por faixa (R$)</Label>
-              <CurrencyInput value={form.custoEtiquetaPorFaixa} onValueChange={(v) => setForm((prev) => ({ ...prev, custoEtiquetaPorFaixa: v }))} />
+              <Label>Etiqueta por faixa</Label>
+              <CurrencyInput
+                value={form.custoEtiquetaPorFaixa}
+                onValueChange={(v) =>
+                  setForm((prev) => ({ ...prev, custoEtiquetaPorFaixa: v }))
+                }
+              />
             </div>
             <div>
-              <Label>Embalagem por faixa (R$)</Label>
-              <CurrencyInput value={form.custoEmbalagemPorFaixa} onValueChange={(v) => setForm((prev) => ({ ...prev, custoEmbalagemPorFaixa: v }))} />
+              <Label>Embalagem por faixa</Label>
+              <CurrencyInput
+                value={form.custoEmbalagemPorFaixa}
+                onValueChange={(v) =>
+                  setForm((prev) => ({ ...prev, custoEmbalagemPorFaixa: v }))
+                }
+              />
             </div>
             <div>
-              <Label>Grauzeira por faixa (R$)</Label>
-              <CurrencyInput value={form.custoGrauzeiraPorFaixa} onValueChange={(v) => setForm((prev) => ({ ...prev, custoGrauzeiraPorFaixa: v }))} />
+              <Label>Grauzeira por faixa</Label>
+              <CurrencyInput
+                value={form.custoGrauzeiraPorFaixa}
+                onValueChange={(v) =>
+                  setForm((prev) => ({ ...prev, custoGrauzeiraPorFaixa: v }))
+                }
+              />
             </div>
-            <div>
-              <Label>Preço sugerido — Cores Padrão (R$)</Label>
-              <CurrencyInput value={form.precoVendaSugeridoPadrao} onValueChange={(v) => setForm((prev) => ({ ...prev, precoVendaSugeridoPadrao: v }))} />
+          </CardContent>
+        </Card>
+
+        {/* 4. Preços Sugeridos de Venda (Destaque) */}
+        <Card className="border-[#A88332]/50 bg-[#A88332]/[0.04]">
+          <CardHeader className="pb-3">
+            <CardTitle className="flex items-center gap-2 text-[#111315]">
+              <Tag className="h-4 w-4 text-[#A88332]" />
+              Preços Sugeridos de Venda
+            </CardTitle>
+            <CardDescription>
+              Valores padrão preenchidos automaticamente ao montar orçamentos e simulações.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="rounded-xl bg-white border border-[#E5E7EB] p-4 space-y-2">
+              <Label className="mb-0 text-xs font-semibold text-[#111315]">
+                Cores Padrão (Branca, Azul, Roxa, Infantis...)
+              </Label>
+              <CurrencyInput
+                value={form.precoVendaSugeridoPadrao}
+                onValueChange={(v) =>
+                  setForm((prev) => ({ ...prev, precoVendaSugeridoPadrao: v }))
+                }
+                className="text-base font-semibold h-12"
+              />
             </div>
-            <div>
-              <Label>Preço sugerido — Marrom/Preta (R$)</Label>
-              <CurrencyInput value={form.precoVendaSugeridoEspecial} onValueChange={(v) => setForm((prev) => ({ ...prev, precoVendaSugeridoEspecial: v }))} />
+            <div className="rounded-xl bg-white border border-[#E5E7EB] p-4 space-y-2">
+              <Label className="mb-0 text-xs font-semibold text-[#111315]">
+                Cores Especiais (Marrom e Preta — Brim)
+              </Label>
+              <CurrencyInput
+                value={form.precoVendaSugeridoEspecial}
+                onValueChange={(v) =>
+                  setForm((prev) => ({
+                    ...prev,
+                    precoVendaSugeridoEspecial: v,
+                  }))
+                }
+                className="text-base font-semibold h-12"
+              />
             </div>
           </CardContent>
         </Card>
@@ -153,12 +279,12 @@ export default function ConfiguracoesPage() {
         <div className="flex items-center gap-3">
           <Button type="submit" size="lg">
             <Save className="h-4 w-4" />
-            Salvar Configurações
+            Salvar Ficha Técnica
           </Button>
           {salvo && (
             <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#27966A]">
               <CheckCircle2 className="h-4 w-4" />
-              Configurações salvas com sucesso!
+              Salvo com sucesso!
             </span>
           )}
         </div>
@@ -194,14 +320,16 @@ export default function ConfiguracoesPage() {
                     <td className="py-2 pr-4">
                       <Badge variant="secondary">{m.tamanho}</Badge>
                     </td>
-                    <td className="py-2 pr-4">{formatarNumero(m.medidaFinalM)} m</td>
-                    <td className="py-2 pr-4 font-semibold text-[#17212B]">
+                    <td className="py-2 pr-4 tabular-nums">
+                      {formatarNumero(m.medidaFinalM)} m
+                    </td>
+                    <td className="py-2 pr-4 font-semibold text-[#17212B] tabular-nums">
                       {formatarNumero(
                         m.medidaFinalM + form.margemCorteTecidoCm / 100
                       )}{" "}
                       m
                     </td>
-                    <td className="py-2">
+                    <td className="py-2 tabular-nums">
                       {formatarNumero(m.medidaFinalM + form.margemCorteEvaCm / 100)} m
                     </td>
                   </tr>

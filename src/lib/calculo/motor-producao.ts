@@ -57,6 +57,8 @@ export const CONFIGURACAO_INICIAL: ConfiguracaoProducao = {
   grauzeiraFinalCm: 14,
   grauzeiraCorteLarguraCm: 12,
   grauzeiraCorteComprimentoCm: 18,
+  chaveiroLarguraCm: 0,
+  chaveiroComprimentoCm: 0,
   // Custos comerciais pendentes no PRD — iniciam zerados (preencher na Ficha Técnica)
   custoMaoDeObraPorFaixa: 0,
   custoLinhaPorFaixa: 0,
