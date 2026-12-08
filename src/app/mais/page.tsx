@@ -186,7 +186,16 @@ export default function MaisPage() {
                 <p className="text-xs text-[#5B6B7C]">Escuro / Claro / Automático</p>
               </div>
             </div>
-            <div className="flex items-center gap-1 bg-[#F4F6F8] p-1 rounded-xl border border-[#DCE3EA]">
+            <div className="relative grid grid-cols-3 bg-[#F4F6F8] p-1 rounded-xl border border-[#DCE3EA] w-[104px]">
+              <span
+                className={`absolute top-1 bottom-1 left-1 w-8 rounded-lg bg-[#D4A537] transition-transform duration-200 ease-out ${
+                  tema === "claro"
+                    ? "translate-x-0"
+                    : tema === "escuro"
+                    ? "translate-x-8"
+                    : "translate-x-16"
+                }`}
+              />
               {(
                 [
                   { id: "claro", icone: Sun },
@@ -198,10 +207,8 @@ export default function MaisPage() {
                   key={id}
                   type="button"
                   onClick={() => trocarTema(id)}
-                  className={`p-1.5 rounded-lg cursor-pointer ${
-                    tema === id
-                      ? "bg-[#D4A537] text-[#0E1114]"
-                      : "text-[#5B6B7C]"
+                  className={`relative z-10 flex items-center justify-center h-7 w-8 rounded-lg cursor-pointer transition-colors ${
+                    tema === id ? "text-[#0E1114]" : "text-[#5B6B7C]"
                   }`}
                 >
                   <Ic className="h-4 w-4" />
