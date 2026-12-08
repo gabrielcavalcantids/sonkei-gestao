@@ -305,11 +305,10 @@ export default function ConfiguracoesPage() {
                 key={m.tamanho}
                 className="rounded-xl border border-[#E5E7EB] bg-[#FAFAFA] p-3 space-y-2"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-[#71717A]">
-                    {m.categoria}
+                <div className="flex items-center justify-center pb-0.5">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#111315] text-white px-3.5 py-1 text-xs font-bold tracking-wide shadow-xs">
+                    {m.categoria} · {m.tamanho}
                   </span>
-                  <Badge variant="secondary">{m.tamanho}</Badge>
                 </div>
                 <div className="grid grid-cols-3 gap-2 text-center text-xs">
                   <div className="rounded-lg bg-white border border-[#E5E7EB] p-2">
