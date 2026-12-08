@@ -146,6 +146,7 @@ export interface Orcamento {
   clienteTelefone?: string;
   status: StatusOrcamento;
   validadeDias: number;
+  prazoProducao?: string;
   formaPagamento?: string;
   desconto: number;
   itens: ItemOrcamento[];
