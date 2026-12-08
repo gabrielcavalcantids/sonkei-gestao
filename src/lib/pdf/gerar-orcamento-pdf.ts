@@ -22,56 +22,53 @@ async function carregarLogoBase64(): Promise<string | null> {
 export async function gerarOrcamentoPdf(orcamento: Orcamento): Promise<void> {
   const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
 
-  // Cabeçalho Claro Minimalista SONKEI (contraste perfeito para logo preta)
-  doc.setFillColor(255, 255, 255);
-  doc.rect(0, 0, 210, 34, "F");
-
-  // Linha dourada fina
-  doc.setFillColor(168, 131, 50); // #A88332
-  doc.rect(14, 34, 182, 0.8, "F");
-
+  // 1. Topo: Logo à esquerda + Dados SONKEI à direita
   const logoBase64 = await carregarLogoBase64();
   if (logoBase64) {
-    doc.addImage(logoBase64, "PNG", 14, 7, 56, 20);
+    doc.addImage(logoBase64, "PNG", 14, 10, 56, 20);
   } else {
     doc.setTextColor(17, 19, 21);
     doc.setFontSize(18);
-    doc.text("SONKEI — Brazilian Jiu-Jitsu", 14, 20);
+    doc.text("SONKEI", 14, 22);
   }
 
   doc.setTextColor(17, 19, 21);
-  doc.setFontSize(13);
-  doc.text(`ORÇAMENTO ${orcamento.numero}`, 196, 15, { align: "right" });
+  doc.setFontSize(11);
+  doc.text("SONKEI — Brazilian Jiu-Jitsu", 196, 15, { align: "right" });
   doc.setFontSize(9);
   doc.setTextColor(113, 113, 122);
-  doc.text(`Emissão: ${formatarData(orcamento.criadoEm)}`, 196, 22, {
-    align: "right",
-  });
-  doc.text(`Validade: ${orcamento.validadeDias} dias`, 196, 28, {
-    align: "right",
-  });
+  doc.text("Confecção Especializada de Faixas", 196, 21, { align: "right" });
+  doc.text("WhatsApp / Instagram: @sonkeibjj", 196, 26, { align: "right" });
 
-  // Dados do cliente
-  doc.setTextColor(23, 33, 43);
-  doc.setFontSize(11);
-  doc.text("Dados do Cliente", 14, 46);
+  // 2. Bloco cinza claro arredondado: Dados do Cliente & Cotação
+  doc.setFillColor(244, 244, 245); // #F4F4F5
+  doc.roundedRect(14, 36, 182, 26, 3, 3, "F");
+
   doc.setFontSize(10);
-  doc.setTextColor(91, 107, 124);
-  doc.text(`Cliente: ${orcamento.clienteNome}`, 14, 52);
+  doc.setTextColor(17, 19, 21);
+  doc.text(`Cliente: ${orcamento.clienteNome}`, 18, 44);
   if (orcamento.clienteTelefone) {
     doc.text(
-      `WhatsApp / Telefone: ${formatarTelefoneBR(orcamento.clienteTelefone)}`,
-      14,
-      58
+      `Telefone: ${formatarTelefoneBR(orcamento.clienteTelefone)}`,
+      18,
+      51
     );
   }
-  if (orcamento.formaPagamento) {
-    doc.text(`Forma de Pagamento: ${orcamento.formaPagamento}`, 196, 58, {
-      align: "right",
-    });
-  }
+  doc.text(
+    `Prazo de Produção: ${orcamento.prazoProducao || "A combinar"}`,
+    18,
+    58
+  );
 
-  // Tabela de itens
+  doc.text(`Orçamento nº: ${orcamento.numero}`, 192, 44, { align: "right" });
+  doc.text(`Data: ${formatarData(orcamento.criadoEm)}`, 192, 51, {
+    align: "right",
+  });
+  doc.text(`Validade: ${orcamento.validadeDias} dias`, 192, 58, {
+    align: "right",
+  });
+
+  // 3. Tabela gradeada de itens
   const subtotal = orcamento.itens.reduce(
     (acc, item) => acc + item.quantidade * item.precoUnitario,
     0
@@ -79,58 +76,78 @@ export async function gerarOrcamentoPdf(orcamento: Orcamento): Promise<void> {
   const totalFinal = Math.max(0, subtotal - (orcamento.desconto || 0));
 
   autoTable(doc, {
-    startY: 66,
-    head: [["Cor da Faixa", "Tamanho", "Qtd.", "Valor Unit.", "Subtotal"]],
+    startY: 68,
+    theme: "grid",
+    head: [["Qtd.", "Discriminação do Produto", "V. Unit.", "Total"]],
     body: orcamento.itens.map((item) => [
-      item.cor,
-      item.tamanho,
-      String(item.quantidade),
+      `${item.quantidade} un`,
+      `Faixa ${item.cor} — Tamanho ${item.tamanho}`,
       formatarMoeda(item.precoUnitario),
       formatarMoeda(item.quantidade * item.precoUnitario),
     ]),
     headStyles: {
-      fillColor: [23, 33, 43],
-      textColor: [255, 255, 255],
+      fillColor: [228, 228, 231],
+      textColor: [17, 19, 21],
       fontStyle: "bold",
+      lineColor: [161, 161, 170],
+      lineWidth: 0.2,
     },
-    alternateRowStyles: { fillColor: [244, 246, 248] },
-    styles: { fontSize: 10, cellPadding: 3.5 },
+    styles: {
+      fontSize: 10,
+      cellPadding: 3.5,
+      lineColor: [161, 161, 170],
+      lineWidth: 0.2,
+      textColor: [17, 19, 21],
+    },
+    columnStyles: {
+      0: { halign: "center", cellWidth: 22 },
+      2: { halign: "right", cellWidth: 32 },
+      3: { halign: "right", cellWidth: 34 },
+    },
   });
 
   const finalY =
     (doc as unknown as { lastAutoTable?: { finalY?: number } }).lastAutoTable
       ?.finalY || 120;
+  const baseY = finalY + 8;
 
-  doc.setFontSize(10);
-  doc.setTextColor(91, 107, 124);
-  doc.text(`Subtotal: ${formatarMoeda(subtotal)}`, 196, finalY + 10, {
-    align: "right",
-  });
-  if (orcamento.desconto > 0) {
-    doc.text(
-      `Desconto: - ${formatarMoeda(orcamento.desconto)}`,
-      196,
-      finalY + 16,
-      { align: "right" }
-    );
-  }
-  doc.setFontSize(13);
-  doc.setTextColor(23, 33, 43);
+  // 4. Rodapé em 2 colunas: Observações (esquerda) + Total & Pagamento (direita)
+  doc.setFillColor(244, 244, 245);
+  doc.rect(14, baseY, 96, 36, "F");
+  doc.setFontSize(9);
+  doc.setTextColor(113, 113, 122);
+  doc.text("OBSERVAÇÕES", 18, baseY + 7);
+  doc.setTextColor(17, 19, 21);
   doc.text(
-    `TOTAL: ${formatarMoeda(totalFinal)}`,
-    196,
-    finalY + (orcamento.desconto > 0 ? 24 : 18),
-    { align: "right" }
+    orcamento.observacoes || "Faixas confeccionadas conforme padrão SONKEI.",
+    18,
+    baseY + 14,
+    { maxWidth: 88 }
   );
 
-  if (orcamento.observacoes) {
-    doc.setFontSize(10);
-    doc.setTextColor(23, 33, 43);
-    doc.text("Observações:", 14, finalY + 34);
-    doc.setFontSize(9);
-    doc.setTextColor(91, 107, 124);
-    doc.text(orcamento.observacoes, 14, finalY + 40, { maxWidth: 182 });
+  // Coluna direita: TOTAL R$ + Forma de pagamento
+  doc.setFillColor(228, 228, 231);
+  doc.rect(116, baseY, 80, 10, "F");
+  doc.setFontSize(11);
+  doc.setTextColor(17, 19, 21);
+  doc.text("TOTAL", 120, baseY + 6.8);
+  doc.text(formatarMoeda(totalFinal), 192, baseY + 6.8, { align: "right" });
+
+  doc.setFontSize(9);
+  doc.setTextColor(113, 113, 122);
+  if (orcamento.desconto > 0) {
+    doc.text(
+      `Desconto aplicado: - ${formatarMoeda(orcamento.desconto)}`,
+      116,
+      baseY + 17
+    );
   }
+  doc.setTextColor(17, 19, 21);
+  doc.text(
+    `Pagamento: ${orcamento.formaPagamento || "A combinar"}`,
+    116,
+    baseY + (orcamento.desconto > 0 ? 24 : 18)
+  );
 
   doc.save(`${orcamento.numero}.pdf`);
 }
@@ -161,6 +178,7 @@ export function montarLinkWhatsApp(orcamento: Orcamento): string {
       ? `Desconto: ${formatarMoeda(orcamento.desconto)}`
       : null,
     `*Total: ${formatarMoeda(totalFinal)}*`,
+    orcamento.prazoProducao ? `Prazo de produção: ${orcamento.prazoProducao}` : null,
     orcamento.formaPagamento ? `Pagamento: ${orcamento.formaPagamento}` : null,
     `Validade: ${orcamento.validadeDias} dias`,
     orcamento.observacoes ? `\nObs.: ${orcamento.observacoes}` : null,
