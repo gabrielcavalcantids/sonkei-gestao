@@ -50,7 +50,7 @@ describe("Motor de Cálculo de Produção — SONKEI Gestão", () => {
       tamanho: "A2",
       quantidade: 12,
       precoVendaUnitario: 45,
-      configuracao: CONFIGURACAO_INICIAL,
+      configuracao: { ...CONFIGURACAO_INICIAL, larguraTiraEvaCm: 4.5 },
       larguraRoloTecidoCm: 150,
       custoMetroTecido: 5.4,
       larguraRoloEvaCm: 150,

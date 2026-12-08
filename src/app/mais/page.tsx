@@ -16,7 +16,10 @@ import {
   Monitor,
   Store,
   LogOut,
+  RotateCcw,
 } from "lucide-react";
+import { useSonkei } from "@/lib/repositories/sonkei-store";
+import { ConfirmModal } from "@/components/ui/modal";
 
 const LINKS_MAIS = [
   {
@@ -58,8 +61,10 @@ const LINKS_MAIS = [
 ];
 
 export default function MaisPage() {
+  const { resetarDadosDemo } = useSonkei();
   const [notificacoes, setNotificacoes] = useState(true);
   const [tema, setTema] = useState<"claro" | "escuro" | "auto">("claro");
+  const [confirmReset, setConfirmReset] = useState(false);
 
   useEffect(() => {
     const salvo = localStorage.getItem("sonkei_tema") as
@@ -209,6 +214,15 @@ export default function MaisPage() {
 
       <button
         type="button"
+        onClick={() => setConfirmReset(true)}
+        className="w-full flex items-center justify-center gap-2 rounded-2xl border border-[#E5E7EB] bg-white p-3.5 text-sm font-semibold text-[#111315] hover:bg-[#F9FAFB] transition-colors cursor-pointer"
+      >
+        <RotateCcw className="h-4 w-4" />
+        Zerar dados do aplicativo
+      </button>
+
+      <button
+        type="button"
         onClick={() => {
           localStorage.removeItem("sonkei_auth_user");
           window.location.reload();
@@ -218,6 +232,18 @@ export default function MaisPage() {
         <LogOut className="h-4 w-4" />
         Sair da conta
       </button>
+
+      <ConfirmModal
+        aberto={confirmReset}
+        aoFechar={() => setConfirmReset(false)}
+        aoConfirmar={() => {
+          resetarDadosDemo();
+          window.location.reload();
+        }}
+        titulo="Zerar dados do aplicativo"
+        mensagem="Isso apagará estoque, clientes, fornecedores, orçamentos, OPs e zerará os custos de exemplo, mantendo apenas a tabela de medidas."
+        textoConfirmar="Sim, zerar tudo"
+      />
     </div>
   );
 }

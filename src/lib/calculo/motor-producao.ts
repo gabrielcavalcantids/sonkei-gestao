@@ -53,18 +53,18 @@ export const CONFIGURACAO_INICIAL: ConfiguracaoProducao = {
   margemCorteTecidoCm: 15,
   margemCorteEvaCm: 6,
   larguraTiraTecidoCm: 12,
-  larguraTiraEvaCm: 4.5, // Valor de exemplo — editável em Configurações
+  larguraTiraEvaCm: 0, // Pendente no PRD — preencher na Ficha Técnica
   grauzeiraFinalCm: 14,
   grauzeiraCorteLarguraCm: 12,
   grauzeiraCorteComprimentoCm: 18,
-  // Custos comerciais pendentes no PRD — valores de exemplo sinalizados
-  custoMaoDeObraPorFaixa: 6.5,
-  custoLinhaPorFaixa: 0.8,
-  custoEtiquetaPorFaixa: 0.6,
-  custoEmbalagemPorFaixa: 0.9,
-  custoGrauzeiraPorFaixa: 0.7,
-  precoVendaSugeridoPadrao: 45.0,
-  precoVendaSugeridoEspecial: 65.0,
+  // Custos comerciais pendentes no PRD — iniciam zerados (preencher na Ficha Técnica)
+  custoMaoDeObraPorFaixa: 0,
+  custoLinhaPorFaixa: 0,
+  custoEtiquetaPorFaixa: 0,
+  custoEmbalagemPorFaixa: 0,
+  custoGrauzeiraPorFaixa: 0,
+  precoVendaSugeridoPadrao: 0,
+  precoVendaSugeridoEspecial: 0,
   usandoValoresExemplo: false,
 };
 

@@ -230,7 +230,7 @@ export default function ProducaoPage() {
           larguraRoloTecidoCm: 150,
           custoMetroTecido: regra.custoPadraoTecidoMetro,
           larguraRoloEvaCm: 150,
-          custoMetroEva: 18,
+          custoMetroEva: 0,
         });
 
         const atual = mapa.get(chave);

@@ -11,18 +11,18 @@ create table if not exists configuracoes_producao (
   margem_corte_tecido_cm numeric(6,2) not null default 15,
   margem_corte_eva_cm numeric(6,2) not null default 6,
   largura_tira_tecido_cm numeric(6,2) not null default 12,
-  largura_tira_eva_cm numeric(6,2) not null default 4.5, -- Parâmetro pendente no PRD (editável)
+  largura_tira_eva_cm numeric(6,2) not null default 0, -- Pendente no PRD (editável)
   grauzeira_final_cm numeric(6,2) not null default 14,
   grauzeira_corte_largura_cm numeric(6,2) not null default 12,
   grauzeira_corte_comprimento_cm numeric(6,2) not null default 18,
-  custo_mao_de_obra_por_faixa numeric(10,2) not null default 6.50,
-  custo_linha_por_faixa numeric(10,2) not null default 0.80,
-  custo_etiqueta_por_faixa numeric(10,2) not null default 0.60,
-  custo_embalagem_por_faixa numeric(10,2) not null default 0.90,
-  custo_grauzeira_por_faixa numeric(10,2) not null default 0.70,
-  preco_venda_sugerido_padrao numeric(10,2) not null default 45.00,
-  preco_venda_sugerido_especial numeric(10,2) not null default 65.00,
-  usando_valores_exemplo boolean not null default true,
+  custo_mao_de_obra_por_faixa numeric(10,2) not null default 0,
+  custo_linha_por_faixa numeric(10,2) not null default 0,
+  custo_etiqueta_por_faixa numeric(10,2) not null default 0,
+  custo_embalagem_por_faixa numeric(10,2) not null default 0,
+  custo_grauzeira_por_faixa numeric(10,2) not null default 0,
+  preco_venda_sugerido_padrao numeric(10,2) not null default 0,
+  preco_venda_sugerido_especial numeric(10,2) not null default 0,
+  usando_valores_exemplo boolean not null default false,
   updated_at timestamptz not null default now()
 );
 

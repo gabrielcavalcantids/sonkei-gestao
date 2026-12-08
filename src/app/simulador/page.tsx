@@ -75,7 +75,7 @@ export default function SimuladorPage() {
         larguraRoloTecidoCm: mpTecido?.larguraCm || 150,
         custoMetroTecido: mpTecido?.custoMedio || regra.custoPadraoTecidoMetro,
         larguraRoloEvaCm: mpEva?.larguraCm || 150,
-        custoMetroEva: mpEva?.custoMedio || 18,
+        custoMetroEva: mpEva?.custoMedio || 0,
         retalhosTecidoDisponiveis: retalhosDaCor,
       }),
     [cor, tamanho, quantidade, precoVenda, estado.configuracoes, mpTecido, mpEva, regra, retalhosDaCor]
@@ -226,7 +226,7 @@ export default function SimuladorPage() {
               </p>
               <p className="text-[#52525B]">
                 Enchimento: <strong className="text-[#111315]">{regra.nomeEva}</strong> (
-                {formatarMoeda(mpEva?.custoMedio || 18)}/m)
+                {formatarMoeda(mpEva?.custoMedio || 0)}/m)
               </p>
               <p className="text-[#52525B]">
                 Corte: Tecido{" "}

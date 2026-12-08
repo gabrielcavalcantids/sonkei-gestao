@@ -93,7 +93,7 @@ export default function OrcamentosPage() {
         larguraRoloTecidoCm: 150,
         custoMetroTecido: regra.custoPadraoTecidoMetro,
         larguraRoloEvaCm: 150,
-        custoMetroEva: 18,
+        custoMetroEva: 0,
       });
 
       novos.push({

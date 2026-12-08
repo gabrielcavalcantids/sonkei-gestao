@@ -159,7 +159,7 @@ export function SonkeiProvider({ children }: { children: React.ReactNode }) {
         larguraRoloTecidoCm: mpTecido?.larguraCm || 150,
         custoMetroTecido: mpTecido?.custoMedio || regra.custoPadraoTecidoMetro,
         larguraRoloEvaCm: mpEva?.larguraCm || 150,
-        custoMetroEva: mpEva?.custoMedio || 18,
+        custoMetroEva: mpEva?.custoMedio || 0,
       });
 
       if (mpTecido) {

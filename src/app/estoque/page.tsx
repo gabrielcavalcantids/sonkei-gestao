@@ -90,14 +90,14 @@ export default function EstoquePage() {
     setNome("");
     setTipo("tecido");
     setSubtipo("oxford");
-    setCor("Branca");
-    setLarguraCm("150");
-    setComprimentoRoloM("50");
+    setCor("");
+    setLarguraCm("");
+    setComprimentoRoloM("");
     setEspessuraMm("");
     setFornecedor("");
-    setCustoMedio("5.40");
+    setCustoMedio("0");
     setQuantidadeDisponivel("0");
-    setEstoqueMinimo("10");
+    setEstoqueMinimo("0");
     setUnidade("m");
     setModalMpAberto(true);
   }
@@ -125,7 +125,7 @@ export default function EstoquePage() {
       id: mpEditando?.id,
       nome: nome.trim(),
       tipo,
-      subtipo,
+      subtipo: tipo === "tecido" || tipo === "eva" ? subtipo : "outro",
       cor: cor.trim() || undefined,
       larguraCm: larguraCm ? Number(larguraCm) : undefined,
       comprimentoRoloM: comprimentoRoloM ? Number(comprimentoRoloM) : undefined,
@@ -678,7 +678,17 @@ export default function EstoquePage() {
               <Label>Tipo</Label>
               <Select
                 value={tipo}
-                onChange={(e) => setTipo(e.target.value as TipoMateriaPrima)}
+                onChange={(e) => {
+                  const novoTipo = e.target.value as TipoMateriaPrima;
+                  setTipo(novoTipo);
+                  setSubtipo(
+                    novoTipo === "tecido"
+                      ? "oxford"
+                      : novoTipo === "eva"
+                      ? "eva_4mm"
+                      : "outro"
+                  );
+                }}
               >
                 <option value="tecido">Tecido</option>
                 <option value="eva">E.V.A.</option>
@@ -694,6 +704,33 @@ export default function EstoquePage() {
                 placeholder="Branca, Azul, Preta..."
               />
             </div>
+            {(tipo === "tecido" || tipo === "eva") && (
+              <div className="sm:col-span-2">
+                <Label>
+                  {tipo === "tecido"
+                    ? "Tipo de tecido (define a regra por cor)"
+                    : "Espessura do EVA (define a regra por cor)"}
+                </Label>
+                <Select
+                  value={subtipo}
+                  onChange={(e) =>
+                    setSubtipo(e.target.value as MateriaPrima["subtipo"])
+                  }
+                >
+                  {tipo === "tecido" ? (
+                    <>
+                      <option value="oxford">Oxford (cores padrão)</option>
+                      <option value="brim_pesado">Brim Pesado (Marrom e Preta)</option>
+                    </>
+                  ) : (
+                    <>
+                      <option value="eva_4mm">EVA 4 mm (cores padrão)</option>
+                      <option value="eva_3mm">EVA 3 mm (Marrom e Preta)</option>
+                    </>
+                  )}
+                </Select>
+              </div>
+            )}
             <div>
               <Label>Largura do rolo (cm)</Label>
               <Input

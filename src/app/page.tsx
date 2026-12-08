@@ -87,7 +87,7 @@ export default function DashboardPage() {
       larguraRoloTecidoCm: 150,
       custoMetroTecido: regra.custoPadraoTecidoMetro,
       larguraRoloEvaCm: 150,
-      custoMetroEva: 18,
+      custoMetroEva: 0,
     });
 
     criarOrcamento({
