@@ -57,12 +57,13 @@ Aplicativo web responsivo (PWA) para gestão completa de uma confecção de faix
 4. **Produção (PCP em Kanban):** Colunas `Aguardando` -> `Corte` -> `Costura` -> `Acabamento` -> `Concluído`.
    - Ao iniciar a OP: reserva os materiais no estoque.
    - Ao avançar/finalizar: realiza a baixa definitiva e registra eventuais perdas/defeitos.
-5. **Orçamentos e Clientes:** Cadastro de academias, revendedores e clientes finais. Montagem de orçamento com múltiplos tamanhos/cores, exportação em PDF com a logo da SONKEI, compartilhamento via WhatsApp e botão "Aprovar e Gerar Ordem de Produção".
+5. **Orçamentos e Clientes:** Cadastro de academias, revendedores e clientes finais. Montagem de orçamento com seleção sequencial (Cor, Categoria, Tamanho e Prazo de Produção), exportação em PDF estilo cotação comercial com a logo da SONKEI (`jspdf` + `jspdf-autotable`), compartilhamento via WhatsApp e botão "Aprovar e Gerar Ordem de Produção".
 
-## 5. Stack Tecnológica Recomendada
-- **Frontend/Fullstack:** Next.js (App Router) + TypeScript + Tailwind CSS + shadcn/ui + Recharts.
-- **PDF:** `@react-pdf/renderer` ou `jspdf`.
-- **Banco de Dados:** Supabase (PostgreSQL) — iniciar com schema pronto e suporte a dados mockados/seed inicial caso as credenciais ainda não estejam configuradas.
+## 5. Stack Tecnológica Atual
+- **Frontend/Fullstack:** Next.js 15 (App Router) + React 19 + TypeScript 5 + Tailwind CSS v4 + Recharts.
+- **PDF:** `jspdf` + `jspdf-autotable`.
+- **Banco de Dados:** Supabase (`@supabase/supabase-js` / PostgreSQL) — com fallback automático para Modo Demonstração Local (`localStorage` + seed inicial) caso as credenciais não estejam configuradas.
+- **Testes:** Vitest.
 - **PWA:** Configurado para instalação em celular (Android/iOS).
 
 ## 6. Parâmetros Pendentes (Deixar Configuráveis)

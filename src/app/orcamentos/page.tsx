@@ -39,11 +39,11 @@ const BADGE_STATUS: Record<
   StatusOrcamento,
   { label: string; variant: "outline" | "warning" | "success" | "secondary" | "danger" }
 > = {
-  rascunho: { label: "Rascunho", variant: "outline" },
-  enviado: { label: "Enviado", variant: "warning" },
-  aprovado: { label: "Aprovado", variant: "success" },
-  convertido: { label: "Convertido em OP", variant: "secondary" },
-  rejeitado: { label: "Rejeitado", variant: "danger" },
+  rascunho: { label: "GERADO", variant: "outline" },
+  enviado: { label: "ENVIADO", variant: "warning" },
+  aprovado: { label: "APROVADO", variant: "success" },
+  convertido: { label: "APROVADO E OP GERADA", variant: "success" },
+  rejeitado: { label: "REJEITADO", variant: "danger" },
 };
 
 export default function OrcamentosPage() {
@@ -114,7 +114,7 @@ export default function OrcamentosPage() {
       clienteId: cliente?.id || "avulso",
       clienteNome: cliente?.nome || "Cliente Avulso",
       clienteTelefone: cliente?.telefone,
-      status: "enviado",
+      status: "rascunho",
       validadeDias,
       prazoProducao,
       formaPagamento,
@@ -157,7 +157,7 @@ export default function OrcamentosPage() {
       <div className="grid grid-cols-3 gap-2.5">
         <Card>
           <CardContent className="p-3.5 flex items-center justify-between">
-            <span className="text-xs text-[#5B6B7C]">Rascunhos</span>
+            <span className="text-xs text-[#5B6B7C]">Gerados</span>
             <span className="text-xl font-bold text-[#17212B]">{qtdRascunhos}</span>
           </CardContent>
         </Card>
@@ -227,7 +227,12 @@ export default function OrcamentosPage() {
                   <Button
                     size="sm"
                     variant="outline"
-                    onClick={() => gerarOrcamentoPdf(orc)}
+                    onClick={() => {
+                      if (orc.status === "rascunho") {
+                        atualizarStatusOrcamento(orc.id, "enviado");
+                      }
+                      gerarOrcamentoPdf(orc);
+                    }}
                   >
                     <FileDown className="h-4 w-4" />
                     Exportar PDF
@@ -236,6 +241,11 @@ export default function OrcamentosPage() {
                     href={montarLinkWhatsApp(orc)}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => {
+                      if (orc.status === "rascunho") {
+                        atualizarStatusOrcamento(orc.id, "enviado");
+                      }
+                    }}
                   >
                     <Button size="sm" variant="success">
                       <MessageCircle className="h-4 w-4" />
@@ -243,28 +253,18 @@ export default function OrcamentosPage() {
                     </Button>
                   </a>
                   {orc.status !== "convertido" && orc.status !== "rejeitado" && (
-                    <>
-                      <Button
-                        size="sm"
-                        onClick={() => {
-                          const op = aprovarOrcamentoEGerarOP(orc.id);
-                          if (op) {
-                            router.push("/producao");
-                          }
-                        }}
-                      >
-                        <CheckCircle2 className="h-4 w-4" />
-                        Aprovar e Gerar Ordem de Produção
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => atualizarStatusOrcamento(orc.id, "rejeitado")}
-                      >
-                        <XCircle className="h-4 w-4 text-red-600" />
-                        Reprovar
-                      </Button>
-                    </>
+                    <Button
+                      size="sm"
+                      onClick={() => {
+                        const op = aprovarOrcamentoEGerarOP(orc.id);
+                        if (op) {
+                          router.push("/producao");
+                        }
+                      }}
+                    >
+                      <CheckCircle2 className="h-4 w-4" />
+                      Aprovar e Gerar Ordem de Produção
+                    </Button>
                   )}
                   <Button
                     size="sm"
@@ -291,72 +291,27 @@ export default function OrcamentosPage() {
         titulo="Novo Orçamento"
         larguraMaxima="max-w-2xl"
       >
-        <form onSubmit={handleCriarOrcamento} className="space-y-3">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div className="col-span-2">
-              <Label>Cliente</Label>
-              <Select
-                value={clienteId}
-                onChange={(e) => setClienteId(e.target.value)}
-                className="h-9 text-xs"
-              >
-                {estado.clientes.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.nome}
-                  </option>
-                ))}
-              </Select>
-            </div>
-            <div>
-              <Label>Validade (dias)</Label>
-              <Input
-                type="number"
-                value={validadeDias}
-                onChange={(e) => setValidadeDias(Number(e.target.value) || 15)}
-                className="h-9 text-xs"
-              />
-            </div>
-            <div>
-              <Label>Prazo de Produção</Label>
-              <Select
-                value={prazoProducao}
-                onChange={(e) => setPrazoProducao(e.target.value)}
-                className="h-9 text-xs"
-              >
-                <option value="Imediato">Imediato</option>
-                <option value="3 dias úteis">3 dias úteis</option>
-                <option value="5 dias úteis">5 dias úteis</option>
-                <option value="7 dias úteis">7 dias úteis</option>
-                <option value="10 dias úteis">10 dias úteis</option>
-                <option value="15 dias úteis">15 dias úteis</option>
-                <option value="20 dias úteis">20 dias úteis</option>
-                <option value="30 dias úteis">30 dias úteis</option>
-                <option value="45 dias úteis">45 dias úteis</option>
-                <option value="60 dias úteis">60 dias úteis</option>
-              </Select>
-            </div>
-            <div className="col-span-2 sm:col-span-4">
-              <Label>Forma de Pagamento</Label>
-              <Select
-                value={formaPagamento}
-                onChange={(e) => setFormaPagamento(e.target.value)}
-                className="h-9 text-xs"
-              >
-                <option value="50% Sinal + 50% na entrega">50% Sinal + 50% na entrega</option>
-                <option value="Pix à vista">Pix à vista</option>
-                <option value="Cartão de Crédito">Cartão de Crédito</option>
-                <option value="Dinheiro">Dinheiro</option>
-                <option value="Boleto / Faturado">Boleto / Faturado</option>
-                <option value="A combinar">A combinar</option>
-              </Select>
-            </div>
+        <form onSubmit={handleCriarOrcamento} className="space-y-2.5">
+          <div>
+            <Label>Cliente</Label>
+            <Select
+              value={clienteId}
+              onChange={(e) => setClienteId(e.target.value)}
+              className="h-9 text-xs"
+            >
+              {estado.clientes.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.nome}
+                </option>
+              ))}
+            </Select>
           </div>
 
-          <div className="rounded-xl bg-[#F4F6F8] p-3 space-y-2.5 border border-[#DCE3EA]">
+          <div className="rounded-xl bg-[#F4F6F8] p-2.5 space-y-2 border border-[#DCE3EA]">
             <p className="text-[11px] font-bold uppercase text-[#5B6B7C]">
               Adicionar Item
             </p>
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <div className="grid grid-cols-3 gap-2">
               <div>
                 <Label>Cor</Label>
                 <Select
@@ -411,6 +366,9 @@ export default function OrcamentosPage() {
                   )}
                 </Select>
               </div>
+            </div>
+
+            <div className="grid grid-cols-[72px_1fr_auto] gap-2 items-end">
               <div>
                 <Label>Qtd.</Label>
                 <Input
@@ -421,7 +379,7 @@ export default function OrcamentosPage() {
                   className="h-9 text-xs text-center"
                 />
               </div>
-              <div className="col-span-2 sm:col-span-1">
+              <div>
                 <Label>Preço Unit.</Label>
                 <CurrencyInput
                   value={precoItem}
@@ -429,31 +387,31 @@ export default function OrcamentosPage() {
                   className="h-9 text-xs"
                 />
               </div>
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                className="h-9 px-3"
+                onClick={adicionarItem}
+              >
+                <Plus className="h-3.5 w-3.5" />
+                Incluir
+              </Button>
             </div>
-
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              onClick={adicionarItem}
-            >
-              <Plus className="h-3.5 w-3.5" />
-              Incluir Item
-            </Button>
           </div>
 
           {itens.length > 0 && (
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               {itens.map((it) => (
                 <div
                   key={it.id}
-                  className="flex items-center justify-between rounded-lg border border-[#DCE3EA] px-3 py-2 text-sm"
+                  className="flex items-center justify-between rounded-lg border border-[#DCE3EA] px-2.5 py-1.5 text-xs"
                 >
-                  <span>
-                    <strong>{it.quantidade}x</strong> Faixa {it.cor} ({it.tamanho}) —{" "}
-                    {formatarMoeda(it.precoUnitario)}/un
+                  <span className="truncate pr-2">
+                    <strong>{it.quantidade}x</strong> {it.cor} ({it.tamanho}) —{" "}
+                    {formatarMoeda(it.precoUnitario)}
                   </span>
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2 shrink-0">
                     <span className="font-bold">
                       {formatarMoeda(it.quantidade * it.precoUnitario)}
                     </span>
@@ -464,19 +422,23 @@ export default function OrcamentosPage() {
                       }
                       className="text-[#C94242] cursor-pointer"
                     >
-                      <Trash2 className="h-4 w-4" />
+                      <Trash2 className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 </div>
               ))}
-              <div className="flex items-center justify-between pt-2">
-                <div className="w-40">
+              <div className="flex items-center justify-between pt-1">
+                <div className="w-36">
                   <Label>Desconto (R$)</Label>
-                  <CurrencyInput value={desconto} onValueChange={setDesconto} />
+                  <CurrencyInput
+                    value={desconto}
+                    onValueChange={setDesconto}
+                    className="h-8 text-xs"
+                  />
                 </div>
                 <div className="text-right">
-                  <p className="text-xs text-[#5B6B7C]">Total Líquido</p>
-                  <p className="text-xl font-bold text-[#17212B]">
+                  <p className="text-[11px] text-[#5B6B7C]">Total Líquido</p>
+                  <p className="text-lg font-bold text-[#17212B]">
                     {formatarMoeda(Math.max(0, subtotalModal - desconto))}
                   </p>
                 </div>
@@ -484,15 +446,81 @@ export default function OrcamentosPage() {
             </div>
           )}
 
-          <div>
-            <Label>Observações / Condições</Label>
-            <Textarea
-              value={observacoes}
-              onChange={(e) => setObservacoes(e.target.value)}
-            />
-          </div>
+          <details className="rounded-xl border border-[#DCE3EA] px-3 py-2">
+            <summary className="text-xs font-semibold text-[#5B6B7C] cursor-pointer select-none">
+              Condições e Observações ({prazoProducao} • {formaPagamento})
+            </summary>
+            <div className="grid grid-cols-3 gap-2 pt-2.5">
+              <div>
+                <Label>Prazo de Produção</Label>
+                <Select
+                  value={prazoProducao}
+                  onChange={(e) => setPrazoProducao(e.target.value)}
+                  className="h-9 text-xs"
+                >
+                  <option value="Imediato">Imediato</option>
+                  <option value="3 dias úteis">3 dias úteis</option>
+                  <option value="5 dias úteis">5 dias úteis</option>
+                  <option value="7 dias úteis">7 dias úteis</option>
+                  <option value="10 dias úteis">10 dias úteis</option>
+                  <option value="15 dias úteis">15 dias úteis</option>
+                  <option value="20 dias úteis">20 dias úteis</option>
+                  <option value="30 dias úteis">30 dias úteis</option>
+                  <option value="45 dias úteis">45 dias úteis</option>
+                  <option value="60 dias úteis">60 dias úteis</option>
+                </Select>
+              </div>
+              <div>
+                <Label>Validade da Proposta</Label>
+                <Select
+                  value={validadeDias}
+                  onChange={(e) => setValidadeDias(Number(e.target.value) || 15)}
+                  className="h-9 text-xs"
+                >
+                  <option value={1}>1 dia</option>
+                  <option value={3}>3 dias</option>
+                  <option value={5}>5 dias</option>
+                  <option value={7}>7 dias</option>
+                  <option value={10}>10 dias</option>
+                  <option value={15}>15 dias</option>
+                  <option value={20}>20 dias</option>
+                  <option value={30}>30 dias</option>
+                  <option value={45}>45 dias</option>
+                  <option value={60}>60 dias</option>
+                </Select>
+              </div>
+              <div>
+                <Label>Forma de Pagamento</Label>
+                <Select
+                  value={formaPagamento}
+                  onChange={(e) => setFormaPagamento(e.target.value)}
+                  className="h-9 text-xs"
+                >
+                  <option value="50% Sinal + 50% na entrega">50% Sinal + 50% na entrega</option>
+                  <option value="Pix à vista">Pix à vista</option>
+                  <option value="Cartão de Crédito">Cartão de Crédito</option>
+                  <option value="Dinheiro">Dinheiro</option>
+                  <option value="Boleto / Faturado">Boleto / Faturado</option>
+                  <option value="A combinar">A combinar</option>
+                </Select>
+              </div>
+              <div className="col-span-3">
+                <Label>Observações</Label>
+                <Textarea
+                  rows={1}
+                  value={observacoes}
+                  onChange={(e) => {
+                    setObservacoes(e.target.value);
+                    e.target.style.height = "auto";
+                    e.target.style.height = `${e.target.scrollHeight}px`;
+                  }}
+                  className="text-xs min-h-[36px] resize-none overflow-hidden py-2"
+                />
+              </div>
+            </div>
+          </details>
 
-          <div className="flex justify-end gap-2">
+          <div className="flex justify-end gap-2 pt-1">
             <Button
               type="button"
               variant="outline"
@@ -501,7 +529,7 @@ export default function OrcamentosPage() {
               Cancelar
             </Button>
             <Button type="submit" disabled={itens.length === 0}>
-              Salvar Orçamento
+              Gerar Orçamento
             </Button>
           </div>
         </form>

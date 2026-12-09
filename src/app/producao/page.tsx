@@ -40,6 +40,10 @@ import { Badge } from "@/components/ui/badge";
 import { Input, Label, Select } from "@/components/ui/input";
 import { Modal } from "@/components/ui/modal";
 import { formatarData, formatarNumero, gerarId } from "@/lib/utils";
+import {
+  gerarEtiquetaPdf,
+  gerarFichaCortePdf,
+} from "@/lib/pdf/gerar-producao-pdf";
 import { FaixaIcone } from "@/components/ui/faixa-icone";
 
 const COLUNAS: { id: StatusKanban; titulo: string; pct: number }[] = [
@@ -443,23 +447,27 @@ export default function ProducaoPage() {
                       </span>
 
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => setOpEtiqueta(op)}
-                        >
-                          <Tag className="h-3.5 w-3.5" />
-                          Etiqueta
-                        </Button>
+                        {op.status !== "concluido" && (
+                          <>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => setOpEtiqueta(op)}
+                            >
+                              <Tag className="h-3.5 w-3.5" />
+                              Etiqueta
+                            </Button>
 
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => setOpFichaCorte(op)}
-                        >
-                          <Scissors className="h-3.5 w-3.5" />
-                          Ficha
-                        </Button>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => setOpFichaCorte(op)}
+                            >
+                              <Scissors className="h-3.5 w-3.5" />
+                              Ficha
+                            </Button>
+                          </>
+                        )}
 
                         {op.status !== "concluido" ? (
                           <>
@@ -561,15 +569,17 @@ export default function ProducaoPage() {
                           </p>
                         )}
                         <div className="flex gap-1.5 pt-1">
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="px-2"
-                            onClick={() => setOpFichaCorte(op)}
-                            title="Ficha de Corte"
-                          >
-                            <Scissors className="h-3.5 w-3.5" />
-                          </Button>
+                          {op.status !== "concluido" && (
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="px-2"
+                              onClick={() => setOpFichaCorte(op)}
+                              title="Ficha de Corte"
+                            >
+                              <Scissors className="h-3.5 w-3.5" />
+                            </Button>
+                          )}
                           {op.status !== "concluido" ? (
                             <Button
                               size="sm"
@@ -684,25 +694,7 @@ export default function ProducaoPage() {
                     onChange={(e) => setPerdasTexto(e.target.value)}
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <Label>Retalho — Largura (cm)</Label>
-                    <Input
-                      type="number"
-                      value={retalhoLargura}
-                      onChange={(e) => setRetalhoLargura(e.target.value)}
-                    />
-                  </div>
-                  <div>
-                    <Label>Retalho — Comprimento (m)</Label>
-                    <Input
-                      type="number"
-                      step="0.05"
-                      value={retalhoComprimento}
-                      onChange={(e) => setRetalhoComprimento(e.target.value)}
-                    />
-                  </div>
-                </div>
+
               </>
             )}
 
@@ -750,9 +742,12 @@ export default function ProducaoPage() {
               </div>
             </div>
             <div className="flex justify-end gap-2">
-              <Button variant="outline" onClick={() => window.print()}>
+              <Button
+                variant="outline"
+                onClick={() => gerarEtiquetaPdf(opEtiqueta)}
+              >
                 <Printer className="h-4 w-4" />
-                Imprimir Etiqueta
+                Baixar Etiqueta PDF
               </Button>
               <Button onClick={() => setOpEtiqueta(null)}>Fechar</Button>
             </div>
@@ -828,9 +823,14 @@ export default function ProducaoPage() {
               </table>
             </div>
             <div className="flex justify-end gap-2">
-              <Button variant="outline" onClick={() => window.print()}>
+              <Button
+                variant="outline"
+                onClick={() =>
+                  gerarFichaCortePdf(opFichaCorte, estado.configuracoes)
+                }
+              >
                 <Printer className="h-4 w-4" />
-                Imprimir
+                Baixar Ficha PDF
               </Button>
               <Button onClick={() => setOpFichaCorte(null)}>Fechar</Button>
             </div>

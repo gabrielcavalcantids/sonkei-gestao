@@ -1,63 +1,63 @@
-# DESIGN.md — SONKEI Gestão (Design System & Screen Blueprint for Google Stitch)
+# DESIGN.md — SONKEI Gestão (Design System e Blueprint de Telas)
 
-## 1. Brand & Product Identity
-- **App Name:** SONKEI Gestão
-- **Domain:** Mini ERP / PCP Web App (PWA, Mobile-First) for a Brazilian Jiu-Jitsu belt manufacturer (**SONKEI Brazilian Jiu-Jitsu**).
-- **Language:** Portuguese (PT-BR).
-- **Aesthetic Direction:** Minimalist, contemporary, high-contrast SaaS/ERP (inspired by Linear / iOS). Clean whitespace, hairline borders, crisp tabular numbers, and subtle gold accents from the SONKEI brand.
-- **Logos & Assets:**
-  - Light Mode Logo: `public/images/logo-sonkei.png` (Black "SONKEI" + Gold kanji/subtitle + Brazil flag)
-  - Dark Mode Logo: `public/images/logo-sonkei-dark.png` (White "SONKEI" + Gold kanji/subtitle + Brazil flag)
-  - Favicon / App Icon: `public/favicon.jpg` (Black rounded square with gold border and white "S")
-
----
-
-## 2. Color Palette & Tokens
-
-### Light Mode (Default)
-- **App Background:** `#FAFAFA`
-- **Card / Surface:** `#FFFFFF`
-- **Muted Surface / Subtle Fill:** `#F4F4F5` / `#F9FAFB`
-- **Hairline Border:** `#E5E7EB`
-- **Primary Text:** `#111315`
-- **Secondary / Muted Text:** `#71717A`
-- **Primary Action (Button):** `#111315` (text `#FFFFFF`, hover `#272A2E`)
-- **Brand Accent (Gold):** `#A88332` (hover `#8F6F28`)
-
-### Dark Mode (`html.dark`)
-- **App Background:** `#0E1114`
-- **Card / Surface:** `#161A1F`
-- **Muted Surface / Subtle Fill:** `#1B1F27` / `#12151A`
-- **Hairline Border:** `#262B34` / `#2A303B`
-- **Primary Text:** `#F4F4F5`
-- **Secondary / Muted Text:** `#A1A1AA`
-- **Primary Action (Button & Progress Bar):** `#D4A537` (text `#0E1114`, hover `#E0B54C`)
-
-### Semantic & Priority Colors
-- **Success:** Emerald (`#15803D` / `bg-emerald-50 text-emerald-700`)
-- **Warning:** Amber (`#B45309` / `bg-amber-50 text-amber-700`)
-- **Danger / Error:** Red (`#DC2626` / `bg-red-50 text-red-700`)
-- **Production Priority Left-Bar:**
-  - `Urgente`: `#DC2626` (Red)
-  - `Alta`: `#D97706` (Amber)
-  - `Normal`: `#10B981` (Emerald)
+## 1. Identidade da Marca e Produto
+- **Nome do App:** SONKEI Gestão
+- **Domínio:** Mini ERP / PCP Web App (PWA, Mobile-First) para confecção de faixas de Jiu-Jitsu (**SONKEI Brazilian Jiu-Jitsu**).
+- **Idioma:** Português (PT-BR).
+- **Direção Estética:** Minimalista, contemporânea, SaaS/ERP de alto contraste (inspirado em Linear / iOS). Espaçamento limpo, bordas finas (hairline), números tabulares nítidos e acentos sutis em dourado da marca SONKEI.
+- **Logos e Assets:**
+  - Logo Modo Claro: `public/images/logo-sonkei.png` ("SONKEI" preto + kanji/subtítulo dourado + bandeira do Brasil)
+  - Logo Modo Escuro: `public/images/logo-sonkei-dark.png` ("SONKEI" branco + kanji/subtítulo dourado + bandeira do Brasil)
+  - Favicon / Ícone do App: `public/favicon.jpg` (Quadrado arredondado preto com borda dourada e "S" branco)
 
 ---
 
-## 3. Typography & Layout Rules
-- **Font Family:** `system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`
-- **Numeric Alignment:** `tabular-nums` on all prices (`R$ 1.250,00`), stock quantities (`40,8 m`), and percentages (`60%`).
-- **Border Radius:**
-  - Cards & Modals: `rounded-2xl` (`16px`)
-  - Buttons, Inputs & Selects: `rounded-xl` (`12px`)
-  - Badges & Pills: `rounded-full`
-- **Touch Targets:** Minimum `40px` (`h-10`) to `44px` (`h-11`) height on buttons and form inputs.
+## 2. Paleta de Cores e Tokens
+
+### Modo Claro (Padrão)
+- **Fundo do App:** `#FAFAFA`
+- **Card / Superfície:** `#FFFFFF`
+- **Superfície Muted / Preenchimento Sutil:** `#F4F4F5` / `#F9FAFB`
+- **Borda Hairline:** `#E5E7EB`
+- **Texto Primário:** `#111315`
+- **Texto Secundário / Muted:** `#71717A`
+- **Ação Primária (Botão):** `#111315` (texto `#FFFFFF`, hover `#272A2E`)
+- **Acento da Marca (Dourado):** `#A88332` (hover `#8F6F28`)
+
+### Modo Escuro (`html.dark`)
+- **Fundo do App:** `#0E1114`
+- **Card / Superfície:** `#161A1F`
+- **Superfície Muted / Preenchimento Sutil:** `#1B1F27` / `#12151A`
+- **Borda Hairline:** `#262B34` / `#2A303B`
+- **Texto Primário:** `#F4F4F5`
+- **Texto Secundário / Muted:** `#A1A1AA`
+- **Ação Primária (Botão e Barra de Progresso):** `#D4A537` (texto `#0E1114`, hover `#E0B54C`)
+
+### Cores Semânticas e de Prioridade
+- **Sucesso:** Esmeralda (`#15803D` / `bg-emerald-50 text-emerald-700`)
+- **Alerta:** Âmbar (`#B45309` / `bg-amber-50 text-amber-700`)
+- **Perigo / Erro:** Vermelho (`#DC2626` / `bg-red-50 text-red-700`)
+- **Barra Lateral de Prioridade na Produção:**
+  - `Urgente`: `#DC2626` (Vermelho)
+  - `Alta`: `#D97706` (Âmbar)
+  - `Normal`: `#10B981` (Esmeralda)
 
 ---
 
-## 4. Navigation & App Shell
-- **Desktop (`md:` and up):**
-  - Fixed Left Sidebar (`w-60`, `bg-white`, right border `#E5E7EB`) with SONKEI logo at top and vertical nav items:
+## 3. Tipografia e Regras de Layout
+- **Família de Fontes:** `system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`
+- **Alinhamento Numérico:** `tabular-nums` em todos os preços (`R$ 1.250,00`), quantidades de estoque (`40,8 m`) e porcentagens (`60%`).
+- **Raio de Borda (Border Radius):**
+  - Cards e Modais: `rounded-2xl` (`16px`)
+  - Botões, Inputs e Selects: `rounded-xl` (`12px`)
+  - Badges e Pills: `rounded-full`
+- **Alvos de Toque (Touch Targets):** Altura mínima de `40px` (`h-10`) a `44px` (`h-11`) em botões e campos de formulário.
+
+---
+
+## 4. Navegação e App Shell
+- **Desktop (`md:` e acima):**
+  - Sidebar Esquerda Fixa (`w-60`, `bg-white`, borda direita `#E5E7EB`) com logo SONKEI no topo e itens verticais:
     1. `Início` (`/`)
     2. `Produção` (`/producao`)
     3. `Estoque` (`/estoque`)
@@ -68,47 +68,47 @@
     8. `Ficha Técnica` (`/configuracoes`)
     9. `Perfil` (`/mais`)
 - **Mobile (`< md`):**
-  - Sticky Top Header (`h-16`, centered SONKEI logo, left hamburger menu opening slide-over drawer, right notification bell with gold dot for low-stock alerts).
-  - Fixed Bottom Navigation Bar (`bg-white/95 backdrop-blur-md`, 5 tabs): `Início`, `Estoque`, `Produção`, `Orçamentos`, `Perfil`.
+  - Cabeçalho Superior Sticky (`h-16`, logo SONKEI centralizada, menu hambúrguer à esquerda abrindo drawer lateral, sino de notificações à direita com ponto dourado para alertas de estoque baixo).
+  - Barra de Navegação Inferior Fixa (`bg-white/95 backdrop-blur-md`, 5 abas): `Início`, `Estoque`, `Produção`, `Orçamentos`, `Perfil` (otimizada, sem botão de ajuda).
 
 ---
 
-## 5. Core UI Components
+## 5. Componentes Base de UI
 - **Card:** `rounded-2xl border border-[#E5E7EB]/90 bg-white`
-- **Button Variants:** `default` (dark/gold), `outline` (white + border), `secondary` (muted fill), `success`, `destructive`, `ghost`.
-- **Modal:** Centered overlay (`bg-black/50 backdrop-blur-xs`), `rounded-2xl`, hidden native scrollbar (`scrollbar-width: none`), sticky header with title + close `X`.
-- **ConfirmModal:** Centered confirmation dialog (`max-w-sm`) for destructive actions (`Excluir`), replacing native browser `confirm()`.
-- **Inputs / Selects:** `h-11 rounded-lg border border-[#DCE3EA]`, focus ring `#B8923A`.
+- **Variantes de Botão:** `default` (escuro/dourado), `outline` (branco + borda), `secondary` (preenchimento muted), `success`, `destructive`, `ghost`.
+- **Modal:** Overlay centralizado (`bg-black/50 backdrop-blur-xs`), `rounded-2xl`, barra de rolagem nativa oculta (`scrollbar-width: none`), cabeçalho sticky com título + botão fechar `X`.
+- **ConfirmModal:** Diálogo de confirmação centralizado (`max-w-sm`) para ações destrutivas (`Excluir`), substituindo o `confirm()` nativo do navegador.
+- **Inputs / Selects:** `h-11 rounded-lg border border-[#DCE3EA]`, anel de foco `#B8923A`.
 
 ---
 
-## 6. Screen-by-Screen Blueprint
+## 6. Blueprint Tela a Tela
 
 1. **Login (`/`) — AuthGate:**
-   - Centered card (`max-w-sm`), large SONKEI logo, subtitle, `Usuário` + `Senha` inputs with left icons, full-width `Entrar` button.
+   - Card centralizado (`max-w-sm`), logo SONKEI grande, subtítulo, inputs de `Usuário` + `Senha` com ícones à esquerda, botão `Entrar` em largura total.
 2. **Início / Dashboard (`/`):**
-   - Header with `Visão geral` + 2 quick-action buttons (`Novo orçamento`, `+ Nova OP`) that open pop-up modals directly on the page.
-   - 2×2 (mobile) / 4-col (desktop) KPI cards: `Faturamento mensal`, `Lucro estimado`, `Faixas em produção`, `Orçamentos abertos`.
-   - 2-column grid: `Produção em andamento` (priority left-bar, belt summary, stage badge, gold progress bar) + `Estoque de materiais` (material name, free meters, level bar).
+   - Cabeçalho com `Visão geral` + 2 botões de ação rápida (`Novo orçamento`, `+ Nova OP`) que abrem modais pop-up diretamente na página.
+   - Grid de KPIs 2×2 (mobile) / 4 colunas (desktop): `Faturamento mensal`, `Lucro estimado`, `Faixas em produção`, `Orçamentos abertos`.
+   - Grid de 2 colunas: `Produção em andamento` (barra lateral de prioridade, resumo das faixas, badge de etapa, barra de progresso dourada) + `Estoque de materiais` (nome do material, metros livres, barra de nível).
 3. **Produção (`/producao`):**
-   - Header with `Fila de Corte` and `Nova OP` buttons.
-   - Search bar + Stage filter + Segmented toggle (`Lista` | `Kanban`).
-   - **List View:** Cards with priority left-bar, OP number, sub-lot badge (`Lote 1`), items, progress bar, stock status (`Material reservado` / `Estoque baixado`), and actions (`Etiqueta`, `Ficha`, `Voltar`, `Avançar` / `Concluir` / `WhatsApp`).
-   - **Kanban View:** 5 columns (`Aguardando`, `Corte`, `Costura`, `Acabamento`, `Concluído`). Advancing opens integral/partial split modal (creating sub-lots).
+   - Cabeçalho com botões `Fila de Corte` e `Nova OP`.
+   - Barra de busca + Filtro de etapa + Toggle segmentado (`Lista` | `Kanban`).
+   - **Visão em Lista:** Cards com barra lateral de prioridade, número da OP, badge de sublote (`Lote 1`), itens, barra de progresso, status do estoque (`Material reservado` / `Estoque baixado`) e ações (`Etiqueta`, `Ficha`, `Voltar`, `Avançar` / `Concluir` / `WhatsApp`).
+   - **Visão Kanban:** 5 colunas (`Aguardando`, `Corte`, `Costura`, `Acabamento`, `Concluído`). Avançar abre modal de divisão integral/parcial (criando sublotes).
 4. **Estoque (`/estoque`):**
-   - Actions: `Exportar CSV`, `Gerar Pedido de Reposição` (pop-up to pick supplier + suggested items + generate PDF), `Novo retalho`, `Adicionar material`.
-   - 3 KPI cards (`Cadastrados`, `Estoque baixo`, `Valor total`).
-   - Tabs: `Materiais`, `Retalhos`, `Histórico` (with clean Portuguese badges: `Entrada`, `Reserva`, `Baixa Produção`, `Saída`, `Perda`).
+   - Ações: `Exportar CSV`, `Gerar Pedido de Reposição` (pop-up para escolher fornecedor + itens sugeridos + gerar PDF), `Novo retalho`, `Adicionar material`.
+   - 3 cards de KPI (`Cadastrados`, `Estoque baixo`, `Valor total`).
+   - Abas: `Materiais`, `Retalhos`, `Histórico` (com badges em português: `Entrada`, `Reserva`, `Baixa Produção`, `Saída`, `Perda`).
 5. **Orçamentos (`/orcamentos`):**
-   - 3 counter cards (`Rascunhos`, `Enviados`, `Aprovados`).
-   - Quote cards with item pills, total, payment method, and actions: `Exportar PDF`, `Enviar no WhatsApp`, `Aprovar e Gerar Ordem de Produção`, `Reprovar`, `Excluir`.
-   - New Quote modal includes a **Quick Size Grid** (`A0`–`A5` Adulto, `M0`–`M4` Infantil) per color + `Forma de Pagamento`.
-6. **Clientes (`/clientes`) & Fornecedores (`/fornecedores`):**
-   - 3-column card grid with search, category/type filter, BR phone mask `(21) 99999-0000`, CNPJ/CPF, address, and edit/delete modal.
+   - 3 cards contadores (`Rascunhos`, `Enviados`, `Aprovados`).
+   - Cards de orçamento com pills de itens, total, forma de pagamento e ações: `Exportar PDF` (layout estilo cotação comercial), `Enviar no WhatsApp`, `Aprovar e Gerar Ordem de Produção`, `Reprovar`, `Excluir`.
+   - Modal de Novo Orçamento com seleção sequencial (**Cor → Categoria → Tamanho**) + **Prazo de Produção** + `Forma de Pagamento`.
+6. **Clientes (`/clientes`) e Fornecedores (`/fornecedores`):**
+   - Grid de cards em 3 colunas com busca, filtro de categoria/tipo, máscara de telefone BR `(21) 99999-0000`, CNPJ/CPF, endereço e modal de edição/exclusão.
 7. **Simulador (`/simulador`):**
-   - Left column: Color selector pills with belt hex swatches, Size, Quantity, Sale Price, checkbox for using remnants (`retalhos`), and light `Regra aplicada` summary box.
-   - Right column: 4 financial KPIs (`Custo Unitário`, `Custo Total`, `Lucro Líquido`, `Margem`), roll yield card (`tiras/largura`, `% aproveitamento`), stock availability alert, and cost breakdown.
+   - Coluna esquerda: Pills de seleção de cor com swatches hex das faixas, Tamanho, Quantidade, Preço de Venda, checkbox para uso de retalhos e caixa clara de resumo `Regra aplicada`.
+   - Coluna direita: 4 KPIs financeiros (`Custo Unitário`, `Custo Total`, `Lucro Líquido`, `Margem`), card de rendimento do rolo (`tiras/largura`, `% aproveitamento`), alerta de disponibilidade em estoque e detalhamento de custos.
 8. **Ficha Técnica (`/configuracoes`):**
-   - Editable cutting margins (`+15 cm` fabric, `+6 cm` EVA), strip widths, grauzeira dimensions, unit costs, suggested prices, and official size table (`A0`–`A5`, `M0`–`M4`).
+   - Margens de corte editáveis (`+15 cm` tecido, `+6 cm` EVA), larguras de tira, dimensões da grauzeira, custos unitários, preços sugeridos e tabela oficial de medidas (`A0`–`A5`, `M0`–`M4`).
 9. **Perfil (`/mais`):**
-   - User card (`Administrador`), company badge, quick links list, Notification toggle, and live **Theme Switcher** (`Claro` / `Escuro` / `Automático`) + `Sair da conta`.
+   - Card do usuário (`Administrador`), badge da empresa, lista de links rápidos, toggle de Notificações, **Seletor de Tema** animado (`Claro` / `Escuro` / `Automático`) + `Sair da conta`.

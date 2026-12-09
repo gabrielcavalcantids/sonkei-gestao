@@ -56,8 +56,9 @@ export default function EstoquePage() {
   const [modalComprasAberto, setModalComprasAberto] = useState(false);
   const [confirmExcluirMp, setConfirmExcluirMp] = useState<MateriaPrima | null>(null);
   const [fornecedorPedido, setFornecedorPedido] = useState<string>("");
-  const [novoFornecedorPedido, setNovoFornecedorPedido] = useState<string>("");
   const [qtdsPedido, setQtdsPedido] = useState<Record<string, number>>({});
+  const [materialAdicionarId, setMaterialAdicionarId] = useState<string>("");
+  const [qtdAdicionarPedido, setQtdAdicionarPedido] = useState<string>("10");
 
   // Form MP
   const [nome, setNome] = useState("");
@@ -239,62 +240,144 @@ export default function EstoquePage() {
       iniciais[item.id] = item.sugestaoCompra;
     }
     setQtdsPedido(iniciais);
-    setFornecedorPedido((estado.fornecedores || [])[0]?.nome || "__novo__");
-    setNovoFornecedorPedido("");
+    setFornecedorPedido((estado.fornecedores || [])[0]?.nome || "");
+    setMaterialAdicionarId(estado.materiasPrimas[0]?.id || "");
+    setQtdAdicionarPedido("10");
     setModalComprasAberto(true);
   }
 
-  function gerarPdfPedidoReposicao() {
-    const nomeForn =
-      fornecedorPedido === "__novo__"
-        ? novoFornecedorPedido.trim() || "Fornecedor"
-        : fornecedorPedido;
-    const itensSelecionados = listaCompras
-      .map((i) => ({ ...i, qtdPedida: qtdsPedido[i.id] ?? i.sugestaoCompra }))
+  function adicionarMaterialAoPedido() {
+    if (!materialAdicionarId) return;
+    const qtd = Math.max(1, Number(qtdAdicionarPedido) || 1);
+    setQtdsPedido((prev) => ({
+      ...prev,
+      [materialAdicionarId]: (prev[materialAdicionarId] || 0) + qtd,
+    }));
+  }
+
+  async function gerarPdfPedidoReposicao() {
+    const nomeForn = fornecedorPedido || "Fornecedor";
+    const itensSelecionados = estado.materiasPrimas
+      .map((m) => {
+        const emLista = listaCompras.find((i) => i.id === m.id);
+        const qtdPedida = qtdsPedido[m.id] ?? (emLista ? emLista.sugestaoCompra : 0);
+        return { ...m, qtdPedida };
+      })
       .filter((i) => i.qtdPedida > 0);
 
     if (itensSelecionados.length === 0) return;
 
     const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-    doc.setFontSize(16);
+    const pageWidth = doc.internal.pageSize.getWidth();
+
+    // Faixa dourada superior SONKEI
+    doc.setFillColor(168, 131, 50);
+    doc.rect(0, 0, pageWidth, 3, "F");
+
+    try {
+      const res = await fetch("/images/logo-sonkei.png");
+      if (res.ok) {
+        const blob = await res.blob();
+        const logoBase64 = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onloadend = () => resolve(String(reader.result));
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
+        doc.addImage(logoBase64, "PNG", 14, 8, 46, 16);
+      }
+    } catch {
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(16);
+      doc.setTextColor(17, 19, 21);
+      doc.text("SONKEI", 14, 18);
+    }
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(14);
     doc.setTextColor(17, 19, 21);
-    doc.text("SONKEI — Pedido de Reposição de Estoque", 14, 18);
-    doc.setFontSize(10);
+    doc.text("PEDIDO DE REPOSIÇÃO DE ESTOQUE", pageWidth - 14, 15, { align: "right" });
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
     doc.setTextColor(113, 113, 122);
-    doc.text(`Fornecedor: ${nomeForn}`, 14, 26);
     doc.text(
       `Data: ${new Intl.DateTimeFormat("pt-BR").format(new Date())}`,
-      196,
-      26,
+      pageWidth - 14,
+      21,
       { align: "right" }
     );
 
+    // Dados da empresa e fornecedor
+    let emp = {
+      nomeSocial: "SONKEI Brazilian Jiu-Jitsu",
+      documento: "",
+      endereco: "",
+      contato: "",
+      email: "",
+    };
+    try {
+      const raw = localStorage.getItem("sonkei_empresa");
+      if (raw) emp = { ...emp, ...JSON.parse(raw) };
+    } catch {
+      // ignora
+    }
+
+    const fornecedorObj = (estado.fornecedores || []).find(
+      (f) => f.nome === fornecedorPedido
+    );
+
+    doc.setFillColor(249, 250, 251);
+    doc.setDrawColor(229, 231, 235);
+    doc.roundedRect(14, 29, pageWidth - 28, 34, 2, 2, "FD");
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(8.5);
+    doc.setTextColor(113, 113, 122);
+    doc.text("SOLICITANTE / ENTREGA", 18, 35);
+    doc.text("FORNECEDOR", 110, 35);
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(10);
+    doc.setTextColor(17, 19, 21);
+    doc.text(emp.nomeSocial || "SONKEI Brazilian Jiu-Jitsu", 18, 41);
+    doc.text(fornecedorObj?.nome || nomeForn, 110, 41);
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8);
+    doc.setTextColor(82, 82, 91);
+    const linhaDocEmp = [emp.documento, emp.contato].filter(Boolean).join("  •  ");
+    if (linhaDocEmp) doc.text(linhaDocEmp, 18, 46);
+    if (emp.email) doc.text(emp.email, 18, 50.5);
+    if (emp.endereco) {
+      doc.text(`Entrega: ${emp.endereco}`, 18, 55, { maxWidth: 86 });
+    }
+
+    const linhaDocForn = [fornecedorObj?.documento, fornecedorObj?.telefone]
+      .filter(Boolean)
+      .join("  •  ");
+    if (linhaDocForn) doc.text(linhaDocForn, 110, 46);
+    if (fornecedorObj?.email) doc.text(fornecedorObj.email, 110, 50.5);
+    if (fornecedorObj?.endereco) {
+      doc.text(fornecedorObj.endereco, 110, 55, { maxWidth: 82 });
+    }
+
     autoTable(doc, {
-      startY: 34,
-      head: [["Material", "Saldo Atual", "Qtd. Solicitada", "Custo Est.", "Subtotal"]],
+      startY: 68,
+      margin: { left: 14, right: 14 },
+      head: [["Material", "Cor / Tipo", "Qtd. Pedida", "Unidade"]],
       body: itensSelecionados.map((i) => [
         i.nome,
-        `${formatarNumero(i.livre, 1)} ${i.unidade}`,
-        `${formatarNumero(i.qtdPedida, 1)} ${i.unidade}`,
-        formatarMoeda(i.custoMedio),
-        formatarMoeda(i.qtdPedida * i.custoMedio),
+        i.cor || i.tipo,
+        formatarNumero(i.qtdPedida, 1),
+        i.unidade,
       ]),
+      styles: { fontSize: 9.5, cellPadding: 3 },
       headStyles: { fillColor: [17, 19, 21], textColor: [255, 255, 255] },
+      alternateRowStyles: { fillColor: [249, 250, 251] },
     });
 
-    const totalEst = itensSelecionados.reduce(
-      (acc, i) => acc + i.qtdPedida * i.custoMedio,
-      0
-    );
-    const finalY =
-      (doc as unknown as { lastAutoTable?: { finalY?: number } }).lastAutoTable
-        ?.finalY || 100;
-    doc.setFontSize(12);
-    doc.setTextColor(17, 19, 21);
-    doc.text(`Total Estimado: ${formatarMoeda(totalEst)}`, 196, finalY + 12, {
-      align: "right",
-    });
-    doc.save(`pedido-reposicao-${nomeForn.toLowerCase().replace(/\s+/g, "-")}.pdf`);
+    doc.save(`Pedido-Reposicao-SONKEI.pdf`);
     setModalComprasAberto(false);
   }
 
@@ -415,7 +498,7 @@ export default function EstoquePage() {
       {aba === "materiais" && (
         <div className="space-y-4">
           {alertasMinimo > 0 && (
-            <div className="flex items-center gap-2.5 rounded-xl border border-[#D99B35]/50 bg-[#D99B35]/10 px-4 py-3 text-sm text-[#7A510D]">
+            <div className="flex items-center gap-2.5 rounded-xl border border-[#D99B35]/50 bg-[#D99B35]/10 dark:border-amber-500/40 dark:bg-amber-500/15 px-4 py-3 text-sm text-[#7A510D] dark:text-amber-200">
               <AlertTriangle className="h-5 w-5 text-[#D99B35] shrink-0" />
               <span>
                 <strong>{alertasMinimo}</strong> item(ns) com saldo líquido igual ou
@@ -945,24 +1028,47 @@ export default function EstoquePage() {
                   {f.nome} ({f.categoria})
                 </option>
               ))}
-              <option value="__novo__">+ Outro / Novo fornecedor...</option>
             </Select>
           </div>
 
-          {fornecedorPedido === "__novo__" && (
-            <div>
-              <Label>Nome do novo fornecedor</Label>
+          <div className="rounded-xl border border-[#E5E7EB] bg-[#FAFAFA] p-3 space-y-2">
+            <Label>Adicionar outro material ao pedido</Label>
+            <div className="grid grid-cols-[1fr_80px_auto] gap-2 items-center">
+              <Select
+                value={materialAdicionarId}
+                onChange={(e) => setMaterialAdicionarId(e.target.value)}
+                className="h-9 text-xs"
+              >
+                {estado.materiasPrimas.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.nome} ({m.unidade})
+                  </option>
+                ))}
+              </Select>
               <Input
-                value={novoFornecedorPedido}
-                onChange={(e) => setNovoFornecedorPedido(e.target.value)}
-                placeholder="Digite o nome do fornecedor"
+                type="number"
+                min={1}
+                value={qtdAdicionarPedido}
+                onChange={(e) => setQtdAdicionarPedido(e.target.value)}
+                className="h-9 text-xs text-center"
               />
+              <Button
+                type="button"
+                size="sm"
+                variant="secondary"
+                className="h-9"
+                onClick={adicionarMaterialAoPedido}
+              >
+                <Plus className="h-3.5 w-3.5" />
+                Adicionar
+              </Button>
             </div>
-          )}
+          </div>
 
-          {listaCompras.length === 0 ? (
-            <p className="text-sm text-center text-[#71717A] py-6">
-              Nenhum material abaixo do estoque mínimo no momento.
+          {listaCompras.length === 0 &&
+          Object.values(qtdsPedido).every((q) => !q || q <= 0) ? (
+            <p className="text-sm text-center text-[#71717A] py-4">
+              Nenhum material selecionado. Adicione um material acima.
             </p>
           ) : (
             <div className="space-y-2 max-h-64 overflow-y-auto pr-1">

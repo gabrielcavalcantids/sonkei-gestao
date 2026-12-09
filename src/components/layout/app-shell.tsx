@@ -18,7 +18,7 @@ import {
   Truck,
   Sun,
   Moon,
-  HelpCircle,
+  Plus,
 } from "lucide-react";
 import { Modal } from "@/components/ui/modal";
 import { cn } from "@/lib/utils";
@@ -39,9 +39,9 @@ const ITENS_SIDEBAR = [
 
 const ITENS_BOTTOM = [
   { href: "/", label: "Início", icone: Home },
-  { href: "/estoque", label: "Estoque", icone: Package },
   { href: "/producao", label: "Produção", icone: Factory },
-  { href: "/orcamentos", label: "Orçamentos", icone: FileText },
+  { href: "/orcamentos", label: "Orçamentos", icone: Plus, destaque: true },
+  { href: "/estoque", label: "Estoque", icone: Package },
   { href: "/mais", label: "Perfil", icone: User },
 ];
 
@@ -59,10 +59,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   function alternarTemaRapido() {
     const root = document.documentElement;
+    root.classList.add("theme-transitioning");
     const proximo = !root.classList.contains("dark");
     root.classList.toggle("dark", proximo);
-    localStorage.setItem("sonkei_tema", proximo ? "escuro" : "claro");
+    const novoTema = proximo ? "escuro" : "claro";
+    localStorage.setItem("sonkei_tema", novoTema);
     setEhEscuro(proximo);
+    window.dispatchEvent(new CustomEvent("sonkei-tema-change", { detail: novoTema }));
+    window.setTimeout(() => {
+      root.classList.remove("theme-transitioning");
+    }, 380);
   }
 
   const alertasEstoque = estado.materiasPrimas.filter(
@@ -226,7 +232,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Menu strokeWidth={1.75} className="h-5 w-5" />
         </button>
 
-        <Link href="/" className="flex items-center">
+        <Link href="/" className="absolute left-1/2 -translate-x-1/2 flex items-center">
           <img
             src="/images/logo-sonkei.png"
             alt="SONKEI"
@@ -239,15 +245,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           />
         </Link>
 
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={() => setAjudaAberta(true)}
-            className="p-2 rounded-lg text-[#52525B] hover:text-[#111315] cursor-pointer"
-            aria-label="Como funciona"
-          >
-            <HelpCircle strokeWidth={1.75} className="h-5 w-5" />
-          </button>
+        <div className="flex items-center gap-1 ml-auto">
           <Link
             href="/estoque"
             className="relative p-2 rounded-lg text-[#52525B] hover:text-[#111315]"
@@ -264,11 +262,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             className="p-2 -mr-2 rounded-lg text-[#52525B] hover:text-[#111315] cursor-pointer"
             aria-label="Alternar tema"
           >
-            {ehEscuro ? (
-              <Sun strokeWidth={1.75} className="h-5 w-5 text-[#A88332]" />
-            ) : (
-              <Moon strokeWidth={1.75} className="h-5 w-5" />
-            )}
+            <span className="relative block h-5 w-5">
+              <Sun
+                strokeWidth={1.75}
+                className={`absolute inset-0 h-5 w-5 text-[#A88332] transition-all duration-300 ease-out ${
+                  ehEscuro
+                    ? "rotate-0 scale-100 opacity-100"
+                    : "-rotate-90 scale-0 opacity-0"
+                }`}
+              />
+              <Moon
+                strokeWidth={1.75}
+                className={`absolute inset-0 h-5 w-5 transition-all duration-300 ease-out ${
+                  ehEscuro
+                    ? "rotate-90 scale-0 opacity-0"
+                    : "rotate-0 scale-100 opacity-100"
+                }`}
+              />
+            </span>
           </button>
         </div>
       </header>
@@ -455,6 +466,37 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             item.href === "/"
               ? pathname === "/"
               : pathname.startsWith(item.href);
+
+          if (item.destaque) {
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="flex flex-col items-center justify-end pb-1 -mt-6 transition-transform duration-200 active:scale-95"
+              >
+                <span
+                  className={cn(
+                    "h-13 w-13 rounded-full flex items-center justify-center shadow-lg ring-4 ring-white dark:ring-[#161A1F] transition-colors",
+                    ativo
+                      ? "bg-[#A88332] text-white"
+                      : "bg-[#111315] text-white dark:bg-[#D4A537] dark:text-[#0E1114]"
+                  )}
+                >
+                  <Icone strokeWidth={2.25} className="h-6 w-6" />
+                </span>
+                <span
+                  className={cn(
+                    "text-[11px] mt-1 truncate",
+                    ativo
+                      ? "text-[#A88332] font-semibold"
+                      : "text-[#111315] dark:text-[#F4F4F5] font-medium"
+                  )}
+                >
+                  {item.label}
+                </span>
+              </Link>
+            );
+          }
 
           return (
             <Link

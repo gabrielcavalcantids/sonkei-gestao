@@ -100,7 +100,11 @@ export function SonkeiProvider({ children }: { children: React.ReactNode }) {
         }
         const salvo = localStorage.getItem(STORAGE_KEY);
         if (salvo) {
-          setEstado(JSON.parse(salvo) as EstadoSonkei);
+          const parsed = JSON.parse(salvo) as EstadoSonkei;
+          if (!parsed.fornecedores || parsed.fornecedores.length === 0) {
+            parsed.fornecedores = SEED_INICIAL.fornecedores;
+          }
+          setEstado(parsed);
         }
       } catch {
         // mantém seed inicial

@@ -60,11 +60,46 @@ const LINKS_MAIS = [
   },
 ];
 
+function formatarCpfCnpj(valor: string): string {
+  const d = valor.replace(/\D/g, "").slice(0, 14);
+  if (d.length <= 11) {
+    return d
+      .replace(/(\d{3})(\d)/, "$1.$2")
+      .replace(/(\d{3})(\d)/, "$1.$2")
+      .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+  }
+  return d
+    .replace(/^(\d{2})(\d)/, "$1.$2")
+    .replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3")
+    .replace(/\.(\d{3})(\d)/, ".$1/$2")
+    .replace(/(\d{4})(\d{1,2})$/, "$1-$2");
+}
+
+function formatarTelefoneBr(valor: string): string {
+  const d = valor.replace(/\D/g, "").slice(0, 11);
+  if (d.length <= 10) {
+    return d
+      .replace(/(\d{2})(\d)/, "($1) $2")
+      .replace(/(\d{4})(\d{1,4})$/, "$1-$2");
+  }
+  return d
+    .replace(/(\d{2})(\d)/, "($1) $2")
+    .replace(/(\d{5})(\d{1,4})$/, "$1-$2");
+}
+
 export default function MaisPage() {
   const { resetarDadosDemo } = useSonkei();
   const [notificacoes, setNotificacoes] = useState(true);
   const [tema, setTema] = useState<"claro" | "escuro" | "auto">("claro");
   const [confirmReset, setConfirmReset] = useState(false);
+  const [empresa, setEmpresa] = useState({
+    nomeSocial: "SONKEI Brazilian Jiu-Jitsu",
+    documento: "42.815.930/0001-64",
+    endereco: "Rua das Palmeiras, 410 - Botafogo, Rio de Janeiro - RJ",
+    contato: "(21) 98765-4321",
+    email: "contato@sonkeibjj.com.br",
+  });
+  const [empresaSalva, setEmpresaSalva] = useState(false);
 
   useEffect(() => {
     const salvo = localStorage.getItem("sonkei_tema") as
@@ -76,6 +111,20 @@ export default function MaisPage() {
       setTema(salvo);
       aplicarTema(salvo);
     }
+
+    try {
+      const empRaw = localStorage.getItem("sonkei_empresa");
+      if (empRaw) setEmpresa(JSON.parse(empRaw));
+    } catch {
+      // ignora erro de parse
+    }
+
+    function aoMudarTema(e: Event) {
+      const novo = (e as CustomEvent<"claro" | "escuro" | "auto">).detail;
+      if (novo) setTema(novo);
+    }
+    window.addEventListener("sonkei-tema-change", aoMudarTema);
+    return () => window.removeEventListener("sonkei-tema-change", aoMudarTema);
   }, []);
 
   function aplicarTema(novo: "claro" | "escuro" | "auto") {
@@ -218,6 +267,84 @@ export default function MaisPage() {
           </div>
         </div>
       </div>
+
+      <details className="rounded-2xl border border-[#E5E7EB] bg-white p-4">
+        <summary className="text-sm font-bold text-[#17212B] cursor-pointer select-none">
+          Dados da Empresa (SONKEI)
+        </summary>
+        <div className="space-y-2.5 pt-3">
+          <div>
+            <label className="text-xs font-medium text-[#5B6B7C]">Nome Social / Razão Social</label>
+            <input
+              type="text"
+              value={empresa.nomeSocial}
+              onChange={(e) => setEmpresa((p) => ({ ...p, nomeSocial: e.target.value }))}
+              className="mt-1 w-full h-9 rounded-lg border border-[#DCE3EA] px-3 text-xs bg-white text-[#17212B]"
+            />
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <div>
+              <label className="text-xs font-medium text-[#5B6B7C]">CNPJ / CPF</label>
+              <input
+                type="text"
+                inputMode="numeric"
+                maxLength={18}
+                value={empresa.documento}
+                onChange={(e) =>
+                  setEmpresa((p) => ({ ...p, documento: formatarCpfCnpj(e.target.value) }))
+                }
+                placeholder="00.000.000/0001-00"
+                className="mt-1 w-full h-9 rounded-lg border border-[#DCE3EA] px-3 text-xs bg-white text-[#17212B]"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-medium text-[#5B6B7C]">Contato / WhatsApp</label>
+              <input
+                type="text"
+                inputMode="tel"
+                maxLength={15}
+                value={empresa.contato}
+                onChange={(e) =>
+                  setEmpresa((p) => ({ ...p, contato: formatarTelefoneBr(e.target.value) }))
+                }
+                placeholder="(21) 99999-0000"
+                className="mt-1 w-full h-9 rounded-lg border border-[#DCE3EA] px-3 text-xs bg-white text-[#17212B]"
+              />
+            </div>
+          </div>
+          <div>
+            <label className="text-xs font-medium text-[#5B6B7C]">E-mail</label>
+            <input
+              type="email"
+              value={empresa.email}
+              onChange={(e) => setEmpresa((p) => ({ ...p, email: e.target.value }))}
+              placeholder="contato@sonkei.com.br"
+              className="mt-1 w-full h-9 rounded-lg border border-[#DCE3EA] px-3 text-xs bg-white text-[#17212B]"
+            />
+          </div>
+          <div>
+            <label className="text-xs font-medium text-[#5B6B7C]">Endereço de Entrega</label>
+            <input
+              type="text"
+              value={empresa.endereco}
+              onChange={(e) => setEmpresa((p) => ({ ...p, endereco: e.target.value }))}
+              placeholder="Rua, número, bairro, cidade - UF"
+              className="mt-1 w-full h-9 rounded-lg border border-[#DCE3EA] px-3 text-xs bg-white text-[#17212B]"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              localStorage.setItem("sonkei_empresa", JSON.stringify(empresa));
+              setEmpresaSalva(true);
+              setTimeout(() => setEmpresaSalva(false), 2000);
+            }}
+            className="w-full h-9 rounded-xl bg-[#111315] text-white text-xs font-semibold cursor-pointer hover:opacity-90"
+          >
+            {empresaSalva ? "Dados salvos!" : "Salvar dados da empresa"}
+          </button>
+        </div>
+      </details>
 
       <button
         type="button"
