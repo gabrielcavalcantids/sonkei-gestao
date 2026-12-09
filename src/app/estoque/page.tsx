@@ -382,7 +382,7 @@ export default function EstoquePage() {
         i.unidade,
       ]),
       styles: { fontSize: 9.5, cellPadding: 3 },
-      headStyles: { fillColor: [17, 19, 21], textColor: [255, 255, 255] },
+      headStyles: { fillColor: [168, 131, 50], textColor: [255, 255, 255] },
       alternateRowStyles: { fillColor: [249, 250, 251] },
     });
 
