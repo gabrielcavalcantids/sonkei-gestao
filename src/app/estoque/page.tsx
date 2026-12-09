@@ -311,14 +311,23 @@ export default function EstoquePage() {
     // Dados da empresa e fornecedor
     let emp = {
       nomeSocial: "SONKEI Brazilian Jiu-Jitsu",
-      documento: "",
-      endereco: "",
-      contato: "",
-      email: "",
+      documento: "42.815.930/0001-64",
+      endereco: "Rua das Palmeiras, 410 - Botafogo, Rio de Janeiro - RJ",
+      contato: "(21) 98765-4321",
+      email: "contato@sonkeibjj.com.br",
     };
     try {
       const raw = localStorage.getItem("sonkei_empresa");
-      if (raw) emp = { ...emp, ...JSON.parse(raw) };
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        emp = {
+          nomeSocial: parsed.nomeSocial || emp.nomeSocial,
+          documento: parsed.documento || emp.documento,
+          endereco: parsed.endereco || emp.endereco,
+          contato: parsed.contato || emp.contato,
+          email: parsed.email || emp.email,
+        };
+      }
     } catch {
       // ignora
     }
@@ -376,6 +385,22 @@ export default function EstoquePage() {
       headStyles: { fillColor: [17, 19, 21], textColor: [255, 255, 255] },
       alternateRowStyles: { fillColor: [249, 250, 251] },
     });
+
+    const finalY =
+      (doc as unknown as { lastAutoTable?: { finalY?: number } }).lastAutoTable
+        ?.finalY || 110;
+
+    doc.setFillColor(249, 250, 251);
+    doc.setDrawColor(229, 231, 235);
+    doc.roundedRect(14, finalY + 8, pageWidth - 28, 18, 2, 2, "FD");
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(8.5);
+    doc.setTextColor(113, 113, 122);
+    doc.text("ENDEREÇO DE ENTREGA", 18, finalY + 14);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9.5);
+    doc.setTextColor(17, 19, 21);
+    doc.text(emp.endereco, 18, finalY + 20, { maxWidth: pageWidth - 36 });
 
     doc.save(`Pedido-Reposicao-SONKEI.pdf`);
     setModalComprasAberto(false);
