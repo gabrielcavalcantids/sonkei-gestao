@@ -104,6 +104,9 @@ export function SonkeiProvider({ children }: { children: React.ReactNode }) {
           if (!parsed.fornecedores || parsed.fornecedores.length === 0) {
             parsed.fornecedores = SEED_INICIAL.fornecedores;
           }
+          if (!parsed.materiasPrimas || parsed.materiasPrimas.length === 0) {
+            parsed.materiasPrimas = SEED_INICIAL.materiasPrimas;
+          }
           setEstado(parsed);
         }
       } catch {
