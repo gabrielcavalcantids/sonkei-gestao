@@ -124,7 +124,7 @@ export async function gerarFichaCortePdf(
   doc.setTextColor(17, 19, 21);
   doc.text(op.clienteNome, 18, 45);
   doc.text(op.prioridade.toUpperCase(), 130, 45);
-  doc.text(op.prazoEntrega || "A definir", 185, 45);
+  doc.text(op.dataEntrega || "A definir", 185, 45);
   doc.text(`${totalPecas} un`, pageWidth - 18, 45, { align: "right" });
 
   const linhas = op.itens.map((it) => {

@@ -102,10 +102,10 @@ export function SonkeiProvider({ children }: { children: React.ReactNode }) {
         if (salvo) {
           const parsed = JSON.parse(salvo) as EstadoSonkei;
           if (!parsed.fornecedores || parsed.fornecedores.length === 0) {
-            parsed.fornecedores = SEED_INICIAL.fornecedores;
+            parsed.fornecedores = ESTADO_INICIAL_DEMO.fornecedores;
           }
           if (!parsed.materiasPrimas || parsed.materiasPrimas.length === 0) {
-            parsed.materiasPrimas = SEED_INICIAL.materiasPrimas;
+            parsed.materiasPrimas = ESTADO_INICIAL_DEMO.materiasPrimas;
           }
           setEstado(parsed);
         }

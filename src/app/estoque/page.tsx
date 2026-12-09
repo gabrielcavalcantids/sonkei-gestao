@@ -1072,40 +1072,50 @@ export default function EstoquePage() {
             </p>
           ) : (
             <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
-              {listaCompras.map((item) => (
-                <div
-                  key={item.id}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-[#E5E7EB] bg-[#FAFAFA] p-3 text-sm"
-                >
-                  <div className="min-w-0">
-                    <p className="font-semibold text-[#111315] truncate">
-                      {item.nome}
-                    </p>
-                    <p className="text-xs text-[#71717A]">
-                      Livre: {formatarNumero(item.livre, 1)} {item.unidade} · Mín:{" "}
-                      {item.estoqueMinimo} {item.unidade}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <Input
-                      type="number"
-                      step="0.5"
-                      min={0}
-                      value={qtdsPedido[item.id] ?? item.sugestaoCompra}
-                      onChange={(e) =>
-                        setQtdsPedido((prev) => ({
-                          ...prev,
-                          [item.id]: Math.max(0, Number(e.target.value) || 0),
-                        }))
-                      }
-                      className="w-20 h-9 text-center font-semibold"
-                    />
-                    <span className="text-xs text-[#71717A] w-6">
-                      {item.unidade}
-                    </span>
-                  </div>
-                </div>
-              ))}
+              {estado.materiasPrimas
+                .filter(
+                  (m) =>
+                    listaCompras.some((i) => i.id === m.id) ||
+                    (qtdsPedido[m.id] ?? 0) > 0
+                )
+                .map((item) => {
+                  const livre = item.quantidadeDisponivel - item.quantidadeReservada;
+                  const emLista = listaCompras.find((i) => i.id === item.id);
+                  return (
+                    <div
+                      key={item.id}
+                      className="flex items-center justify-between gap-3 rounded-xl border border-[#E5E7EB] bg-[#FAFAFA] p-3 text-sm"
+                    >
+                      <div className="min-w-0">
+                        <p className="font-semibold text-[#111315] truncate">
+                          {item.nome}
+                        </p>
+                        <p className="text-xs text-[#71717A]">
+                          Livre: {formatarNumero(livre, 1)} {item.unidade} · Mín:{" "}
+                          {item.estoqueMinimo} {item.unidade}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <Input
+                          type="number"
+                          step="0.5"
+                          min={0}
+                          value={qtdsPedido[item.id] ?? (emLista ? emLista.sugestaoCompra : 0)}
+                          onChange={(e) =>
+                            setQtdsPedido((prev) => ({
+                              ...prev,
+                              [item.id]: Math.max(0, Number(e.target.value) || 0),
+                            }))
+                          }
+                          className="w-20 h-9 text-center font-semibold"
+                        />
+                        <span className="text-xs text-[#71717A] w-6">
+                          {item.unidade}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
             </div>
           )}
 
@@ -1119,7 +1129,10 @@ export default function EstoquePage() {
             </Button>
             <Button
               type="button"
-              disabled={listaCompras.length === 0}
+              disabled={
+                listaCompras.length === 0 &&
+                Object.values(qtdsPedido).every((q) => !q || q <= 0)
+              }
               onClick={gerarPdfPedidoReposicao}
             >
               <FileDown className="h-4 w-4" />

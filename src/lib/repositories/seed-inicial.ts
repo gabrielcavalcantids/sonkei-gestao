@@ -47,7 +47,7 @@ export const ESTADO_INICIAL_DEMO: EstadoSonkei = {
     {
       id: "forn-3",
       nome: "Armarinho São Jorge",
-      categoria: "insumos",
+      categoria: "aviamentos",
       telefone: "(21) 97345-6703",
       email: "pedidos@armarinhosj.com.br",
       documento: "34.567.890/0001-23",
@@ -57,7 +57,7 @@ export const ESTADO_INICIAL_DEMO: EstadoSonkei = {
     {
       id: "forn-4",
       nome: "Etiquetas & Bordados Sul",
-      categoria: "insumos",
+      categoria: "aviamentos",
       telefone: "(11) 96456-7804",
       email: "contato@etiquetassul.com.br",
       documento: "45.678.901/0001-34",
@@ -67,7 +67,7 @@ export const ESTADO_INICIAL_DEMO: EstadoSonkei = {
     {
       id: "forn-5",
       nome: "Embalagens Express RJ",
-      categoria: "embalagens",
+      categoria: "geral",
       telefone: "(21) 95567-8905",
       email: "atendimento@embalagensexpress.com.br",
       documento: "56.789.012/0001-45",
